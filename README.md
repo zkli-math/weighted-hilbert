@@ -127,6 +127,5 @@ The analytic implications, the lower bound, the crossing, the algebraic degree a
 
 - [Execution records](logs) and [verification guide](docs/verification.md)
 - [Development and verification notes](docs/provenance.md)
-- [Metadata and submission notes](docs/submission.md)
 
 Run `python3 checks/integrity.py` before editing to verify the distributed files against `SHA256SUMS`. To rebuild the PDF, use `make pdf` or run `pdflatex -halt-on-error -interaction=nonstopmode hilbert.tex` three times with a recent TeX Live installation. The drawings are defined in the source.
