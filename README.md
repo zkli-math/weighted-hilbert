@@ -5,7 +5,7 @@ Preliminary announcement · Computer-assisted proof
 
 [AI-generated preprint](hilbert.pdf) · [Python](anc/README.txt) · [Lean](lean/README.md) · [How the checks fit together](docs/verification.md)
 
-We are first releasing an AI generated preprint, related Python code, and a verification of the result in Lean. These were generated using GPT-6.3 Astra Persistent in Codex and also made use of [Pharos](https://github.com/frenzymath/Pharos). Our aim is to properly understand and write up the results and post on arXiv soon.
+We are first releasing an AI-generated preprint, related Python code, and a verification of the result in Lean. These were generated using GPT-6.3 Astra Persistent in Codex and also made use of [Pharos](https://github.com/frenzymath/Pharos). Our aim is to properly understand, digest and hopefully simplify the argument while we properly write up the results and post on arXiv.
 
 For $N\ge2$ and $x_1<\cdots<x_N$ real, let $b_j=\min_{k\ne j}|x_j-x_k|$. The least constant valid for all these sets and all complex coefficients in
 
