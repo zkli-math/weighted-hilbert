@@ -1,0 +1,18 @@
+73e0c534dca9180836c7f83d0b31168ec4032a5a696d4be115ad1550bab694b3 WeightedHilbert/Data/ordinary.txt
+ed6f7c8a454c7077aa32f269c9ae62a61be552d80f7d5874e35700e1038754b3 Arithmetic/TabEnds.lean
+Kernel sums proposed for 33 blocks and 26111151 pairs.
+ee91f2ae6f4db47f09e7452e941a5beb55d41e280edd3c9dcd131142ce98e5a1 WeightedHilbert/ExampleData.lean
+34edb51f77c2f8bbeff5c74fbf9ef1e82dd2bf849de18d46a132a9cffdd0f080 WeightedHilbert/ExampleCosts.lean
+42 strict row bounds checked for 43 cells
+43 strict row bounds checked for 44 cells
+412f3624d9652da751688881bdd2d65fa47ab5e6e674904888404d0751ec2f0c WeightedHilbert/CellSeeds.lean
+4aa56343afd3648a6c2282d616f0ba3ec3f9af4fbc5e2e924e7c000028cf5237 WeightedHilbert/PairData.lean
+933ad23b3fa6aa051bb885ac01506d1da5a11cf422408066ec26b4c296f18789 Arithmetic/RegularSeeds.lean
+interpolated in 0.2
+found both vectors in 1.3
+translate 7 c 132414167 zeta 141436750
+converted to binomial basis in 19.0
+DegreeSeed.lean 1434339
+441968680851c173721b5dd79c2996c37c852592326a6173507d990f931bf7bf WeightedHilbert/DegreeSeed.lean
+Both integer vectors agree with anc/pair.py.
+All selected data agree.

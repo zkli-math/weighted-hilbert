@@ -1,0 +1,111 @@
+Python 3.14.8 with standard library dot products
+
+Starting decode.py
+Reconstructed the coordinate labels and checked all 1954 lists and 4977 rows.
+decode.py passed in 0.1 seconds
+
+Starting hundred.py
+42 (-1, 1, 1, -1)
+43 (-1, 1, 1, -1)
+hundred.py passed in 25.6 seconds
+
+Starting expand.py
+Expanded 1831 columns on 1812 intervals.
+steps.txt 3fd23e6021ee93c5aed11f22fa8ddc6f566181aa1bf9e848d30b6eb3f674b983
+expand.py passed in 30.7 seconds
+
+Starting ordinary.py
+4977 rows and 6415 ordered pairs from explicit placements.
+Profiles 2000
+Profiles 4000
+Profiles 6000
+Profiles 8000
+All 9954 profiles and stopping costs checked.
+Fixed comparisons passed. Remaining allowance exceeds 113315971 units of 10^-13.
+0 of 1605 elapsed 4.2
+100 of 1605 elapsed 210.3
+200 of 1605 elapsed 414.3
+300 of 1605 elapsed 616.6
+400 of 1605 elapsed 845.7
+500 of 1605 elapsed 1074.6
+600 of 1605 elapsed 1324.5
+700 of 1605 elapsed 1545.8
+800 of 1605 elapsed 1744.1
+900 of 1605 elapsed 1937.3
+1000 of 1605 elapsed 2128.6
+1100 of 1605 elapsed 2313.4
+1200 of 1605 elapsed 2493.4
+1300 of 1605 elapsed 2671.3
+1400 of 1605 elapsed 2847.4
+1500 of 1605 elapsed 3021.0
+1600 of 1605 elapsed 3192.4
+All ordinary intervals passed. 1662 cells, depth 3
+ordinary.py passed in 3305.0 seconds
+
+Starting regular.py
+Length 33 exterior lower bound 1905
+Length 34 exterior lower bound 1948
+Length 35 exterior lower bound 1980
+Length 36 exterior lower bound 2005
+Length 37 exterior lower bound 2023
+Length 38 exterior lower bound 2031
+Length 39 exterior lower bound 2028
+Length 40 exterior lower bound 2016
+Length 41 exterior lower bound 1997
+Length 42 exterior lower bound 1968
+Length 43 exterior lower bound 1926
+Length 44 exterior lower bound 1873
+Length 45 exterior lower bound 1809
+Length 46 exterior lower bound 1735
+Length 47 exterior lower bound 1651
+Length 48 exterior lower bound 1556
+Length 49 exterior lower bound 1446
+Length 50 exterior lower bound 1323
+Length 51 exterior lower bound 1189
+Length 52 exterior lower bound 1043
+Length 53 exterior lower bound 884
+Length 54 exterior lower bound 713
+Length 55 exterior lower bound 530
+Cells through 16 elapsed 148.1
+Cells through 272 elapsed 353.6
+Cells through 528 elapsed 558.0
+Cells through 784 elapsed 761.1
+Cells through 1040 elapsed 963.3
+Cells through 1296 elapsed 1164.4
+Cells through 1552 elapsed 1363.3
+Cells through 1808 elapsed 1561.9
+Cells through 2064 elapsed 1760.1
+Cells through 2320 elapsed 1957.7
+Cells through 2576 elapsed 2154.4
+Cells through 2832 elapsed 2351.2
+Cells through 3088 elapsed 2547.3
+Cells through 3344 elapsed 2741.8
+Cells through 3600 elapsed 2934.8
+Cells through 3856 elapsed 3126.3
+Cells through 4112 elapsed 3317.1
+33 lower margins in millionths 515940 104502 91553 1839 603304
+34 lower margins in millionths 468693 105945 87500 1726 605027
+35 lower margins in millionths 426652 107297 83501 1638 606640
+36 lower margins in millionths 389534 108565 79873 1572 608151
+37 lower margins in millionths 357077 109758 76339 1526 609570
+38 lower margins in millionths 329036 110880 73036 1501 610903
+39 lower margins in millionths 305185 111937 69930 1493 612159
+40 lower margins in millionths 285313 112935 66913 1503 613342
+41 lower margins in millionths 269222 113877 64149 1529 614459
+42 lower margins in millionths 256803 114769 61399 1570 615515
+43 lower margins in millionths 247739 115613 58859 1625 616513
+44 lower margins in millionths 241863 116412 56410 1693 617459
+45 lower margins in millionths 239178 117171 54070 1774 618355
+46 lower margins in millionths 239467 117892 51875 1866 619206
+47 lower margins in millionths 242597 118577 49714 1970 620014
+48 lower margins in millionths 248444 119229 47714 2084 620783
+49 lower margins in millionths 256891 119850 45737 2208 621514
+50 lower margins in millionths 267828 120441 43881 2341 622211
+51 lower margins in millionths 281151 96682 42092 2483 622875
+52 lower margins in millionths 296761 74458 40367 2632 623509
+53 lower margins in millionths 314566 54334 38742 2790 624114
+54 lower margins in millionths 334478 36128 37134 2954 624693
+55 lower margins in millionths 356415 19676 35633 3126 625246
+All regular tests passed at 23 lengths in 3495.3 seconds.
+regular.py passed in 3495.4 seconds
+All integer checks passed in 6857.0 seconds

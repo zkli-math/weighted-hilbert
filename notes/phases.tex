@@ -1,0 +1,821 @@
+% Compile with pdflatex three times. The pictures are drawn here.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in,headheight=14pt,headsep=14pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\definecolor{sea}{RGB}{0,86,93}
+\definecolor{rust}{RGB}{146,56,16}
+\definecolor{ink}{RGB}{22,56,86}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Phases in the weighted Hilbert inequality},
+ pdfauthor={Zane Kun Li and Jos\'e Madrid},
+ pdfsubject={Complex coefficients near equality},
+ pdfkeywords={Hilbert inequality, Dirichlet polynomials, optimal constant, entropy}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Cst}{C_{\ast}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{H}
+\newcommand{\rev}[1]{\overline{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\angles}[1]{\langle#1\rangle}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\parindent}{1.32em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\markboth{ZANE KUN LI AND JOS\'E MADRID}{PHASES IN THE WEIGHTED HILBERT INEQUALITY}
+\thispagestyle{plain}
+\section*{Phases in the weighted Hilbert inequality}
+\begin{center}
+\textsc{Zane Kun Li and Jos\'e Madrid}
+\end{center}
+
+\section{The question}
+
+In the proof of the sharp weighted Hilbert inequality \cite{H} one
+of the first things we do is to discard the phases of the coefficients.
+Can we get them back? Suppose that $N\ge2$, $x_1<\dots<x_N$ are
+real, $X=(x_1,\ldots,x_N)$, $b_i=\min_{j\ne i}|x_j-x_i|$ and $u\in\C^N$. Put
+\[
+ H(u)=\ii\sum_{i\ne j}\frac{\overline{u_i}u_j}{x_i-x_j},
+ \qquad w_i=\frac{|u_i|^2}{b_i},\qquad W(u)=\sum_i w_i,\qquad
+ \Delta(u)=\mu W(u)-H(u),
+\]
+where $\mu=3.1581133491\ldots$ is the sharp constant of \cite{H}.
+We use the signed form. Conjugate all the coefficients if $H(u)<0$
+and one wants to study $|H(u)|$.
+
+Mark a block $B=[p,q]$ of $n=42$ or $43$ consecutive indices if
+$1<p\le q<N$,
+\[
+ b_{p-1}<\tfrac3{16}b_p,\qquad b_{q+1}<\tfrac3{16}b_q,\qquad
+ \min(b_i,b_{i+1})>\tfrac{15}{16}\max(b_i,b_{i+1})\quad(p\le i<q).
+\]
+Such blocks are disjoint. Put $l=n+1$ and let
+$a=0.9644941894\ldots$ be the minimizing parameter of
+\cite[Theorem 1.2]{H}. Write $v=v^{(n)}$ for the unique solution of
+\[
+ \left(\mu-a\left(\frac1j+\frac1{l-j}\right)\right)v_j
+     -\ii\sum_{k\ne j}\frac{v_k}{j-k}=1\qquad(1\le j\le n).
+\]
+Put $M_j=|v_j|^2$, $M=\sum_j M_j$. We have $3<M_j<7$.
+The weight at the $j$th point of $B$ ought to be close to
+$W_B M_j/M$, where $W_B=\sum_{i\in B} w_i$. This is made precise
+in \cite[Proposition 10.4]{H}. It is tempting to take $v$ itself
+as a model for the complex coefficients on $B$. There is a correction.
+
+\begin{theorem}\label{law}
+With an absolute implied constant we have
+\[
+ \sum_{B=[p,q]}\min_{|\gamma|=1}\sum_{j=1}^n
+ \left|\frac{u_{p+j-1}}{\sqrt{b_{p+j-1}}}-
+      \gamma\sqrt{\frac{W_B}M}\,v_j
+           \exp\left(-\ii a\log\frac{j}{l-j}\right)\right|^2
+                \ll \Delta(u)
+\]
+for every $N,X,u$ as above. The sum is over the marked blocks.
+\end{theorem}
+
+The logarithm measures the effect of points \emph{outside} the block.
+In suitable coordinates these points act, for this calculation, like
+Lebesgue measure of density $a$ off $[0,l]$. Indeed for $0<j<k<l$,
+\begin{equation}\label{logit}
+ \int_{\R\setminus[0,l]}
+   \left(\frac1{z-k}-\frac1{z-j}\right)\dd z
+            =\log\frac{k}{l-k}-\log\frac{j}{l-j}.
+\end{equation}
+The problem is to justify this replacement uniformly over all
+near maximizers. We use the bounds of \cite{H}, including the cost
+of entering a block in Section 11.1 there. The proof of the theorem
+requires no new numerical estimates.
+
+There is a simple way to see the effect of the phase correction.
+Keep just the pairs whose indices differ by at most $42$. On any
+sequence for which $H/W\to\mu$, the contribution of these pairs
+divided by $W$ tends to $-0.62759099268\ldots$.
+We prove this in Section~\ref{sec:near}.
+In Section~\ref{sec:sharp} we determine the order of the least
+possible deficit when a given truncation is nonnegative.
+
+\section{An integral for the relative phase}
+
+Fix the masses $m_i=|u_i|^2$ and $r\ge0$. For the moment suppose
+that $u$ maximizes $H(u)+2r\re\sum_i u_i$ over the phases.
+Let $p<q$ be two indices with $m_p m_q>0$ and put
+\[
+ d_i(z)=\frac{m_i}{(z-x_i)^2},\quad S(z)=r^2+\sum_i d_i(z),
+ \qquad K(z)=\frac1{z-x_q}-\frac1{z-x_p}.
+\]
+At each real $z$ let $e=e(z)$ be the nearer of $p,q$ to $z$.
+Values at ties and at finitely many poles will never matter.
+
+\begin{lemma}\label{argument}
+We have
+\[
+ \exp\left(\frac{\ii}{2\pi}\int_{\R}
+                  K(z)\log\frac{S(z)}{d_e(z)}\dd z\right)
+           =\ii\,\frac{u_p\overline{u_q}}{|u_p u_q|}.
+\]
+The integral is absolutely convergent.
+\end{lemma}
+
+\begin{proof}
+The logarithm vanishes to second order at each of $x_p,x_q$
+and grows at most logarithmically at infinity. By \cite[Lemma 2.1]{H},
+\[
+ F(z)=r+\ii\sum_j\frac{u_j}{z-x_j}
+\]
+has no zero in the open upper half-plane and $|F(z)|^2=S(z)$ for
+real $z$ off the poles. Make the change of variable
+\[
+        w=\frac{z-x_q}{z-x_p},\qquad
+        K(z)\dd z=\frac{\dd w}w,\qquad f(w)=w(z-x_p)F(z).
+\]
+It preserves the upper half-plane. Thus $f$ has only real poles
+and no zeros above the real axis. Also $f(0)=\ii u_q$ and
+$f(w)\sim\ii u_p w$ at infinity. Since
+$w^2(z-x_p)^2d_e(z)$ is $m_q$ for $|w|<1$ and $m_p w^2$ otherwise,
+pairing $w$ with $-w$ transforms the integral divided by $2\pi$ into
+\[
+ \frac1{2\pi}\int_0^\infty\log\frac{|f(w)|^2}{|f(-w)|^2}
+                                            \frac{\dd w}w.
+\]
+
+Each factor $w-\zeta$, with $\im\zeta\le0$ and $\zeta\ne0$,
+contributes $\pi/2-\arg(-\zeta)$, taking the argument in $[0,\pi]$.
+Indeed, after scaling, put $s=\re(-\zeta)/|\zeta|$. For $0\le s\le1$
+we have
+\begin{align*}
+ \int_0^\infty\log\frac{w^2+2sw+1}{w^2-2sw+1}\frac{\dd w}w
+ &=2\int_0^s\int_{-\infty}^{\infty}
+                   \frac{\dd w\,\dd t}{(w-t)^2+1-t^2}\\
+ &=2\pi\arcsin s .
+\end{align*}
+The first equality follows by integrating in $t$ and using Tonelli.
+For negative $s$ use oddness. The denominator factors contribute
+with opposite signs. There is one more numerator factor than
+denominator factor, and the quotient of the products of $-\zeta$
+is $u_q/u_p$. Exponentiation proves the formula.
+\end{proof}
+
+\section{Two reductions}
+
+Write $\Delta=\Delta(u)$, and for each marked block $B=[p,q]$ set
+\[
+ \varepsilon_B=\sum_{i=p}^{q-1}\left(1-
+        \frac{\min(b_i,b_{i+1})}{x_{i+1}-x_i}\right),
+ \qquad h_B=\min_{i\in B} b_i .
+\]
+By \cite[Corollary 10.1 and Proposition 10.4]{H},
+\begin{equation}\label{shape}
+ \sum_{i\text{ unmarked}} w_i+
+ \sum_B\left(W_B\varepsilon_B+
+      \sum_{j=1}^n\left(\sqrt{w_{p+j-1}}-
+                 \sqrt{W_B M_j/M}\right)^2\right)\ll\Delta.
+\end{equation}
+
+\subsection{Changing the coefficients}
+We can assume that all nonzero coefficients belong to marked blocks
+with $\varepsilon_B\le 1/100$, and that in each such block
+$w_{p+j-1}=W_B M_j/M$. Indeed, erase all the other coefficients
+and round the moduli in the retained blocks, leaving their total
+weight unchanged. At a zero coefficient choose any phase.
+The change has squared $W$-norm $O(\Delta)$ by \eqref{shape}.
+As $\Delta(\cdot)$ is a nonnegative quadratic form bounded by
+$2\mu W(\cdot)$, the new deficit is $O(\Delta)$. A bound for this
+new vector suffices, by the triangle inequality and \eqref{shape}
+on the erased blocks. We keep all the original spacings.
+
+We can further assume that $u$ maximizes $H$ at these moduli.
+To see this, let $u'$ do so. We have $\Delta(u')\le\Delta$, and
+$\Delta(u+\zeta u')\le4\Delta$ for $\zeta=1,\ii$. On each retained
+block of positive weight write
+\[
+      u_{p+j-1}=\sqrt{b_{p+j-1} W_B M_j/M}\,z_j,\qquad |z_j|=1,
+\]
+and use $z'_j$ for $u'$. Applying \eqref{shape} to the last two
+sums gives, for each $j$ on blocks of a fixed length,
+\[
+ \sum_B W_B\big(|z_j+\zeta z'_j|-|z_1+\zeta z'_1|\big)^2\ll\Delta .
+\]
+Indeed the two moduli are compared to the same weighted root mean
+square on the block. They are bounded by two, so we may square
+both moduli inside the difference. The two choices of $\zeta$ now
+give
+\[
+       \sum_B W_B|z_j\overline{z'_j}-z_1\overline{z'_1}|^2
+                \ll\Delta .
+\]
+This proves the reduction, since we allow a constant phase on each
+block.
+
+\subsection{How much can two blocks interact?}
+From now on consider only the retained blocks of positive weight.
+There is nothing to prove if there are none. For distinct blocks
+$A,B$ let $d_{AB}$ be the distance between their nearest points.
+In $B$ all spacings and all internal gaps equal $h_B(1+O(\varepsilon_B))$,
+by multiplying the bounds for successive ratios. Also
+$d_{AB}\ge h_A+h_B$ as there is at least one intervening point.
+In particular all distances between their points are comparable
+to $d_{AB}$.
+
+We will use
+\begin{equation}\label{inter}
+ \sum_B W_B R_B\ll\Delta,\qquad
+ R_B=\varepsilon_B+\sum_{A\ne B}\left(
+       \frac{h_B h_A^3}{d_{AB}^4}
+       +\varepsilon_A\frac{h_B h_A}{d_{AB}^2}\right).
+\end{equation}
+The first term follows from \eqref{shape}. The term with fourth
+powers is the first estimate of \cite[Section 11.1]{H}, since
+shortening the gaps only decreases the distances. For the remaining
+term we give the details. Denote by $y_i$ the points after fully
+shortening the gaps, and use the probabilities $Q_i$ and entropy
+error $\mathcal E$ of \cite[Sections 10.5 and 11.1]{H} on the
+\emph{full} shortened set, including the zero coefficients. Thus
+with $S_y(z)=\sum_i |u_i|^2/(z-y_i)^2$,
+\[
+ \int\mathcal E\ll\Delta,\qquad
+ \left(\frac{|u_i|}{|z-y_i|}-\sqrt{S_y(z)Q_i(z)}\right)^2
+                    \le\mathcal E(z).
+\]
+For $i$ the first point of $A$ and $z\in I_i=y_i+[.30,.31]b_i$,
+the first visit is to $i$ and $Q_i(z)\gg1$ by the explicit formula
+in \cite[Section 8]{H}. Thus
+\[
+ \sum_{B\ne A} W_B\frac{h_B h_A}{d_{AB}^2}
+ \ll \int_{I_i} S_y(z)\dd z
+ \ll W_A+\int_{I_i}\mathcal E(z)\dd z .
+\]
+Here $|z-y_j|\ll d_{AB}$ for $j\in B$. Multiply by $\varepsilon_A$
+and sum over $A$ using the disjointness of the $I_i$. This proves
+\eqref{inter}. For the rest of the proof we use the original points.
+
+\section{Testing the original positions}
+
+The next step is to fill the line, as seen from a typical block.
+For each retained block $A=[p,q]$ put
+\[
+       U_A=[x_p-h_A,x_q+h_A],\qquad D=2\pi a .
+\]
+The intervals have disjoint interiors. We construct new probabilities
+on the retained points only. At $z$ visit these points in order of
+increasing distance from $z$. At a point $x_i$ in position $j$ of
+$A$, use the probability $\exp(-k_i(z))$ of passing, where
+\[
+ k_i(z)=
+ \log\left(1+\frac{M_j/t^2}
+             {1+\sum_{k:\, |j+t-k|>|t|} M_k/(j+t-k)^2}\right),
+       \qquad t=\frac{z-x_i}{h_A}.
+\]
+The sum uses $1\le k\le n$. This is precisely the profile of the
+unit progression in \cite[Section 8]{H}. We use it without any
+correction to the gap. Write $Q_i(z)$ for the probability of
+stopping at $i$, and $P_i=-\log Q_i$. Thus
+\[
+ P_i(z)=-\log(1-e^{-k_i(z)})
+                +\sum_{k:\,|z-x_k|<|z-x_i|}k_k(z).
+\]
+Write $P_i^A$ for the same expression restricting this sum to $A$.
+For a point $s$ outside $U_A$ let
+\[
+ L_A(z;s)=\sum_{\substack{i\in A\\ |z-x_i|<|z-s|}}k_i(z),\qquad
+ J_A(s)=\int_\R \frac{L_A(z;s)}{(z-s)^2}\dd z .
+\]
+
+\begin{lemma}\label{prices}
+If $i\in A$, then
+\begin{equation}\label{own}
+ \int_\R \frac{P_i^A(z)}{(z-x_i)^2}\dd z
+ =\frac{2\pi\mu}{h_A}-D\int_{\R\setminus U_A}
+       \frac{\dd z}{(z-x_i)^2}+O(\varepsilon_A/h_A).
+\end{equation}
+For $s$ at distance $d\ge 2h_A$ from the nearest site of $A$,
+outside its span, we have
+\begin{equation}\label{other}
+ J_A(s)=D\int_{U_A}\frac{\dd z}{(z-s)^2}
+          +O\left(\varepsilon_A\frac{h_A}{d^2}
+                         +\frac{h_A^3}{d^4}\right).
+\end{equation}
+For every $d>h_A$ we have $J_A(s)\ll h_A/d^2$.
+\end{lemma}
+
+\begin{proof}
+Scale so that $h_A=1$. On an exact progression \eqref{own} is the
+site identity of \cite[Section 8]{H}. Indeed the product giving
+$Q_i$ on that progression telescopes to $d_j/(1+\sum d_k)$ with
+$d_j(z)=M_j/(z-j)^2$. For \eqref{other} on the exact progression
+and $d\ge200$, apply \cite[Appendix C.2 and Section 11.3]{H}.
+In the notation there, $J_A(s)$ differs from
+$2\pi\re(\ii F'(s)/F(s))$ by $O(d^{-5})$, and the reflection
+identity gives
+\[
+          \re\frac{\ii F'(s)}{F(s)}
+                =a\int_{U_A}\frac{\dd z}{(z-s)^2}+O(d^{-4}).
+\]
+
+Here are details on varying the sites. Every individual passing
+cost, as a function of the distance $b\ge1$ from the observer, is
+of the form
+\[
+             \int_{-b/2}^\infty \frac{k(t)}{(b+t)^2}\dd t ,
+\]
+after translation and possibly reflection. The fixed profile $k$
+is integrable and $k(t)\ll |t|^{-2}$ for $t\ne0$. Thus the cost
+is $O(b^{-2})$, proving also the assertions for bounded $d$.
+Changing $b$ by $O(\varepsilon_A)$, keeping it at least one and
+comparable to its original value, costs $O(\varepsilon_A/b^3)$
+by the mean value theorem in the integrand and the bound for $k$
+at the moving endpoint. The stopping term in \eqref{own} does not
+change. Keeping the nearest end fixed for \eqref{other}, the sites
+and the endpoints of the occupied interval move by $O(\varepsilon_A)$
+from their model positions. These bounds prove the lemma.
+\end{proof}
+
+From a block $B$ count a block $A\ne B$ as distant if
+$d_{AB}\ge 2h_A$. Put
+\[
+        G_B=\R\setminus\left(U_B\cup
+                     \bigcup_{A\text{ distant from }B} U_A\right),
+  \qquad g_i=h_B\int_{G_B}\frac{\dd z}{(z-x_i)^2}
+                         \quad(i\in B).
+\]
+We must leave out the other blocks in this union. Their endpoints
+could approach a site of $B$ much more closely than their nearest
+sites do. But for these blocks $J_A(x_i)\ll h_A^3/d_{AB}^4$.
+Thus by \eqref{own}, \eqref{other} and the definition of $R_B$,
+\[
+ h_B\int_\R \frac{P_i(z)}{(z-x_i)^2}\dd z
+              =2\pi\mu-Dg_i+O(R_B)\quad (i\in B).
+\]
+
+Take $r=0$ in the definitions of $d_i$ and $S$ in Section 2.
+For each retained site put
+\[
+       E_i(z)=d_i(z)\big(\rho_i(z)-1-\log\rho_i(z)\big),
+           \qquad \rho_i(z)=S(z)Q_i(z)/d_i(z).
+\]
+All retained masses are positive. Since $\sum Q_i\le1$ and
+$H(u)=(2\pi)^{-1}\int\sum d_i\log(S/d_i)$ by \cite[Lemma 2.1]{H},
+\[
+ 0\le\sum_i\int E_i\le\sum_i\int d_i P_i-2\pi H(u).
+\]
+Using $b_i/h_B=1+O(\varepsilon_B)$, \eqref{inter}, and
+$w_i\asymp W_B$ on each block, we conclude
+\begin{equation}\label{abs}
+      \sum_i\int E_i+\sum_B W_B\sum_{i\in B}g_i\ll\Delta.
+\end{equation}
+This is the sense in which the blocks fill the line.
+
+\section{Proof of the theorem}
+
+Fix two consecutive sites $x_p<x_q$ in a retained block $B$, in
+positions $j,j+1$. Use $K,e$ of Lemma~\ref{argument} and put
+\[
+    T_B=R_B+\sum_{i\in B}\left(g_i+\frac1{W_B}\int E_i\right).
+\]
+We have $\sum_B W_B T_B\ll\Delta$. We can suppose $T_B\le1$,
+as the blocks with larger $T_B$ contribute $O(\Delta)$ to the
+theorem by the triangle inequality.
+
+\smallskip\noindent
+\emph{Replacing a logarithm.}
+We first claim that
+\begin{equation}\label{approx}
+  \int_{\R} K\log(S/d_e)=\int_{\R} K P_e+O(\sqrt{T_B}).
+\end{equation}
+For $\rho>0$ and $b=\rho-1-\log\rho$ we have
+$|\log\rho|\ll\sqrt b+b$, by Taylor expansion near one and direct
+comparison elsewhere. On the half-line where $e=p$, say,
+\[
+       \frac{|K|}{d_p}\ll\frac1{W_B},\qquad
+       \int_{e=p}\frac{K^2}{d_p}\ll\frac1{W_B}.
+\]
+Indeed $x_q-x_p\asymp h_B$, $m_p\asymp W_B h_B$ and
+$|z-x_q|\ge (x_q-x_p)/2$ there. Apply Cauchy--Schwarz to the
+square root term and use the other half-line for $q$.
+This proves \eqref{approx} since $\log(S/d_e)=P_e+\log\rho_e$.
+
+\smallskip\noindent
+\emph{The contribution of the block itself.}
+Write $I_j$ for $\int K P_e^B$ on the exact unit progression with
+the chosen pair in positions $j,j+1$. Then
+\[
+       \int K P_e^B=I_j+O(\varepsilon_B),\qquad
+       \exp\left(\frac{\ii I_j}{2\pi}\right)
+                =\ii\,\frac{v_j\overline{v_{j+1}}}{|v_j v_{j+1}|}.
+\]
+For the second formula, use the telescoping probabilities in the
+proof of Lemma~\ref{prices} and Lemma~\ref{argument} with $r=1$.
+The vector $v$ maximizes over the phases as proved in \cite[Section 8]{H}.
+
+To verify the first formula, scale $h_B$ to one and translate
+$x_p$ to zero. Write $b=x_q-x_p=1+O(\varepsilon_B)$.
+On $z<b/2$, the stopping term at $p$ is a fixed function of $z$,
+of size $O(z^2)$ at zero and $O(\log(2+|z|))$ at infinity.
+Its integral against $1/(z-b)-1/z$ changes by $O(\varepsilon_B)$
+when $b$ is replaced by one, including the change in cutoff.
+Only points strictly to the left of $p$ enter the passing terms.
+For each such point $x_k$, translate by $x_k$. The profile is then
+fixed, the endpoint of integration moves by $O(\varepsilon_B)$
+away from the singularity of the profile, and the two denominators
+stay bounded away from zero on the range of integration.
+Integrability and local boundedness away from zero suffice.
+Treat $z>b/2$ by reflection.
+
+\smallskip\noindent
+\emph{The other blocks.}
+We show that
+\begin{equation}\label{extra}
+     \int K(P_e-P_e^B)
+         =D\int_{\R\setminus U_B}K+O(\sqrt{T_B}).
+\end{equation}
+Consider $A$ to the right, and set $d=d_{AB}$, $g=x_q-x_p$.
+A site $x_i$ in $A$ contributes to $P_e$ precisely for
+$z>(x_i+x_q)/2$. On that half-line
+\[
+                 K(z)=\int_{x_p}^{x_q}\frac{\dd s}{(z-s)^2}.
+\]
+For $x_p\le s\le x_q$ we want the cutoff $(x_i+s)/2$ instead.
+The two cutoffs differ by at most $g/2$. Between them we have
+$|z-x_i|\ge d/2$ and $|z-s|\ge d/2$, so that
+$k_i(z)\ll h_A^2/d^2$. The contribution from $A$ is therefore
+\[
+     \int_{x_p}^{x_q}J_A(s)\dd s+O(g^2 h_A^2/d^4).
+\]
+The same formula holds on the left. The sum of these errors is
+$O(\sqrt{R_B})$, since
+\[
+ \sum_{A\ne B}\frac{h_B^2 h_A^2}{d_{AB}^4}
+ \le \left(\sum_{A\ne B}\frac{h_B h_A^3}{d_{AB}^4}\right)^{1/2}
+      \left(\sum_{A\ne B}\frac{h_B^3 h_A}{d_{AB}^4}\right)^{1/2}.
+\]
+The second sum is bounded by integrating $O(h_B^3/|z-x_p|^4)$
+over the intervals of radius $h_A/2$ about the nearest sites,
+which are disjoint and stay at distance at least $h_B$ from $x_p$.
+
+Apply Lemma~\ref{prices} as in the proof of \eqref{abs}. The main
+terms give $D\int K$ over the distant intervals, with total error
+$O(R_B)$. The contribution missing from $G_B$ is $O(g_p+g_q)$ by
+$2|K|\le g((z-x_p)^{-2}+(z-x_q)^{-2})$. This proves \eqref{extra}.
+
+\smallskip\noindent
+\emph{Putting the phases together.}
+After translation and scaling, the ends of $U_B$ and the two sites
+differ from $0,l,j,j+1$ by $O(\varepsilon_B)$. Hence by
+\eqref{logit} the main integral on the right of \eqref{extra},
+including its coefficient, is
+\[
+       2\pi a\left(\log\frac{j+1}{l-j-1}-\log\frac{j}{l-j}\right)
+                       +O(\varepsilon_B).
+\]
+Put $\theta_j=v_j |v_j|^{-1}\exp(-\ii a\log(j/(l-j)))$.
+By Lemma~\ref{argument}, \eqref{approx} and the last two calculations,
+\[
+ \left|\frac{u_p}{|u_p|}\frac{\overline{u_q}}{|u_q|}
+                     -\theta_j\overline{\theta_{j+1}}\right|
+                          \ll\sqrt{T_B}.
+\]
+It follows by telescoping that the phases divided by $\theta_j$
+differ from the first such quotient by $O(\sqrt{T_B})$ throughout
+the block. Square, multiply by $W_B$ and sum over $B$.
+The reductions in Section 3 complete the proof.\hfill$\square$
+
+\section{The contribution of nearby pairs}\label{sec:near}
+
+Return to the original coefficients. Write $W_n$ for the total
+weight on marked blocks of length $n$. For a positive integer $K$ let
+\[
+       H_K(u)=2\sum_{1\le j-i\le K}
+            \frac{\im(\overline{u_i}u_j)}{x_j-x_i}.
+\]
+Thus $H_{N-1}(u)=H(u)$. The cutoff is by the difference of indices,
+so that even a point with coefficient zero counts. On the progression
+$1,\ldots,n$, for $n=42,43$, set
+\[
+ q_j=v_j\exp\left(-\ii a\log\frac{j}{n+1-j}\right),
+ \qquad d_n(K)=\frac{H_K(q)}M .
+\]
+
+\begin{proposition}\label{truncation}
+For every $N,X,u$ as in Theorem~\ref{law}, every $K\ge1$ and
+every $0<t\le 1$ we have, with an absolute implied constant,
+\begin{equation}\label{truncated}
+ \left|H_K(u)-W_{42}d_{42}(K)-W_{43}d_{43}(K)\right|
+                  \ll KtW+\frac{\Delta}{t^3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First consider the pairs in a common marked block $B$. For $i<j$
+in $B$,
+\[
+   \left|\frac{\sqrt{b_i b_j}}{x_j-x_i}-\frac1{j-i}\right|
+                           \ll\varepsilon_B .
+\]
+For $\varepsilon_B\le 1/100$ this follows by comparison with the
+progression of step $h_B$ as in Section 3. For larger $\varepsilon_B$
+use the bound one on each term. Thus the change of kernel for
+$u_i/\sqrt{b_i}$ costs $O(W_B\varepsilon_B)$, since $B$ has
+bounded length. Let $E_B$ be its summand on the left of
+Theorem~\ref{law}. Replacing this normalized vector by its model
+costs $O(\sqrt{W_BE_B})$, by Cauchy--Schwarz, since both have
+norm $\sqrt{W_B}$. The resulting sum is exactly $W_Bd_n(K)$.
+By \eqref{shape} and Theorem~\ref{law} the combined errors are
+$O(\Delta+\sqrt{W\Delta})=O(tW+\Delta/t)$.
+
+For every other pair write
+\[
+             r_{ij}=\frac{\sqrt{b_i b_j}}{|x_j-x_i|}\le 1 .
+\]
+Label the two points so that $i$ is unmarked if possible. If both
+are marked, take $b_i\le b_j$. We claim that over all these pairs,
+even without the cutoff,
+\begin{equation}\label{fourthcharge}
+                     \sum w_i r_{ij}^4\ll\Delta .
+\end{equation}
+Indeed, for fixed $i$,
+\[
+   \sum_{j\ne i} r_{ij}^2
+     \ll b_i\int_{|z-x_i|\ge b_i/2}\frac{\dd z}{(z-x_i)^2}\ll1 .
+\]
+Use the intervals of radius $b_j/2$ about $x_j$, which have disjoint
+interiors. This takes care of unmarked $i$ by \eqref{shape}.
+In the remaining case $j$ lies in a marked block $B$ not containing
+$i$. Then
+\[
+      r_{ij}^4 \le \frac{b_i b_j^3}{|x_j-x_i|^4}
+             \ll\frac{b_i h_B^3}{\min_{k\in B}|x_k-x_i|^4}.
+\]
+Here $b_j\asymp h_B$ by the marking rule alone. Each $B$ occurs
+at most $43$ times for a given $i$. The estimate for entering a
+block in \cite[Section 11.1]{H} proves \eqref{fourthcharge}, since
+the distances there can only be smaller.
+
+Finally, twice using $2ab\le a^2+b^2$ gives
+\[
+  2\sqrt{w_iw_j}\,r_{ij}
+  \le t w_j+\frac{w_i r_{ij}^2}t
+  \le t(w_i+w_j)+\frac{w_i r_{ij}^4}{t^3}.
+\]
+Each index occurs in at most $2K$ pairs. Summing and using
+\eqref{fourthcharge} proves \eqref{truncated}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.275cm,y=0.60cm,font=\small]
+\foreach \y in {-3,-2,-1,0,1,2,3}{
+  \draw[black!17] (0.8,\y)--(42.3,\y);
+  \node[left] at (0.7,\y) {$\y$};
+}
+\draw[black!45] (0.8,0)--(42.3,0);
+\foreach \j in {1,7,14,21,28,35,42}
+  \node[below] at (\j,-3.17) {$\j$};
+\draw[rust,thick] plot[mark=*,mark size=1.0pt] coordinates {
+(1,-3.0990) (2,-2.5348) (3,-2.1899) (4,-1.9355) (5,-1.7308) (6,-1.5575) (7,-1.4059) (8,-1.2699) (9,-1.1458) (10,-1.0309) (11,-0.9234) (12,-0.8217) (13,-0.7247) (14,-0.6317) (15,-0.5418) (16,-0.4545) (17,-0.3692) (18,-0.2856) (19,-0.2032) (20,-0.1216) (21,-0.0405) (22,0.0405) (23,0.1216) (24,0.2032) (25,0.2856) (26,0.3692) (27,0.4545) (28,0.5418) (29,0.6317) (30,0.7247) (31,0.8217) (32,0.9234) (33,1.0309) (34,1.1458) (35,1.2699) (36,1.4059) (37,1.5575) (38,1.7308) (39,1.9355) (40,2.1899) (41,2.5348) (42,3.0990)};
+\draw[sea,thick] plot[mark=*,mark size=1.0pt] coordinates {
+(1,0.5060) (2,0.3784) (3,0.3084) (4,0.2609) (5,0.2253) (6,0.1970) (7,0.1736) (8,0.1536) (9,0.1361) (10,0.1206) (11,0.1066) (12,0.0937) (13,0.0818) (14,0.0707) (15,0.0602) (16,0.0502) (17,0.0406) (18,0.0312) (19,0.0222) (20,0.0132) (21,0.0044) (22,-0.0044) (23,-0.0132) (24,-0.0222) (25,-0.0312) (26,-0.0406) (27,-0.0502) (28,-0.0602) (29,-0.0707) (30,-0.0818) (31,-0.0937) (32,-0.1066) (33,-0.1206) (34,-0.1361) (35,-0.1536) (36,-0.1736) (37,-0.1970) (38,-0.2253) (39,-0.2609) (40,-0.3084) (41,-0.3784) (42,-0.5060)};
+\node[anchor=west,rust] at (42.5,3.04) {$\arg v_j$};
+\node[anchor=west,sea] at (42.5,-.51) {$\arg q_j$};
+\end{tikzpicture}
+\caption{The arguments in radians, plotted against the position $j$
+when $n=42$. The logarithm reverses the direction of rotation.
+For $i<j$ the corrected angles differ by less than $\pi$.}
+\label{fig:angles}
+\end{figure}
+
+Figure~\ref{fig:angles} suggests how to check the sign. In both models
+$\im(\overline{q_i}q_j)<0$ for every $i<j$. In particular the
+$d_n(K)$ are decreasing up to $K=n-1$ and constant thereafter.
+We record the bounds
+\[
+ \begin{split}
+       &-0.044<d_n(1)<-0.042,\\
+       &-0.62847217794053<d_{42}(42)<-0.62847217794051,\\
+       &-0.62629832412760<d_{43}(42)<-0.62629832412758 .
+ \end{split}
+\]
+\par\noindent
+\begin{minipage}{\linewidth}
+The script \file{checks/nearby.py} uses the enclosures of $a,v$
+from \cite[Appendix C]{H}, applies the phase correction by complex
+ball arithmetic and tests the sign of each of the $1764$ imaginary
+parts. It then sums along each diagonal. In the Lean verification one
+can instead enclose $\exp(\ii y)$ for $|y|\le4$ by starting with
+$1+\ii y/2^{60}$, allowing an error of $2^{-116}$ in each coordinate,
+and squaring sixty times. The initial error bound follows at once
+from Taylor's theorem.
+\end{minipage}
+\par
+
+\begin{corollary}\label{reversal}
+Along any sequence of data as in Theorem~\ref{law} with $u\ne0$,
+let $K\ge1$ vary in such a way that $K^3\Delta/W\to0$. Then
+\[
+ \frac{H_K(u)}W=\omega\, d_{42}(K)+(1-\omega)d_{43}(K)+o(1),
+ \qquad \omega=\frac{-f_{43}'(a)}{f_{42}'(a)-f_{43}'(a)},
+\]
+where $f_n$ are the progression bounds of \cite[Theorem 1.2]{H}.
+In particular $H_K/W<-0.042$ eventually. If $K\ge42$ eventually,
+then $H_K/W$ tends to a number in
+$(-0.6275909926816,-0.6275909926812)$.
+\end{corollary}
+
+\begin{proof}
+Take $t=(\Delta/(KW))^{1/4}$ in \eqref{truncated}. This is positive
+by strictness and is eventually at most one. After division by $W$
+the error is $O((K^3\Delta/W)^{1/4})$. Now $H/W\to\mu$, so
+$W_{42}/W\to\omega$ and $W_{43}/W\to1-\omega$ by
+\cite[Corollary 10.1]{H}. Use the bounds above and
+$0.5946437364<\omega<0.5946437365$ from the same corollary.
+\end{proof}
+
+\section{How many pairs does it take to see a positive sum?}\label{sec:sharp}
+
+If we sum all the pairs, the conclusion of Corollary~\ref{reversal}
+must fail. Where does the change of sign occur? For an extremizer
+on $N$ points oriented so that $H\ge0$, the relative deficit has order $(\log N)^{-4}$ by
+\cite[Theorem 11.1]{H}. Thus a natural scale for $\log K$ is
+$(W/\Delta)^{1/4}$. We show that a nonnegative truncation
+requires $\log(2K)$ to be at least a constant times this large.
+This is a necessary condition. There is no monotonicity assumption
+on $H_K$.
+
+\begin{theorem}\label{width}
+Let $K\ge1$ be an integer and put $L=1+\log(2K)$. For every
+$N,X,u$ of Theorem~\ref{law} and $0<t\le1$ we have
+\begin{equation}\label{fine}
+ \left|H_K(u)-W_{42}d_{42}(K)-W_{43}d_{43}(K)\right|
+          \ll tW+\frac{L^4}{t^7}\Delta .
+\end{equation}
+In particular, all conclusions of Corollary~\ref{reversal} hold under
+the weaker condition $L^4\Delta/W\to0$. Also for every $K\ge2$,
+\begin{equation}\label{sharpwidth}
+ \inf_{\substack{N,X,\,u\ne0\\H_K(u)\ge0}}\frac{\Delta(u)}{W(u)}
+                                  \asymp L^{-4}.
+\end{equation}
+All implied constants are absolute.
+\end{theorem}
+
+The factor $K$ in \eqref{truncated} came from counting pairs.
+Here we take advantage of cancellation by first considering the
+\emph{full} Hilbert form on subsets of at most $2K$ points.
+
+\subsection{Two observations}
+For arbitrary positive numbers $D_i$, we have
+\begin{equation}\label{wide}
+ |H(u)|\le\sum_i |u_i|^2\left(\frac1{D_i}+
+                 4\sum_{j\ne i}\frac{D_j}{(x_i-x_j)^2}\right).
+\end{equation}
+In the stopping rule of \cite[Section 5]{H} take
+$k_j(z)=\log(1+D_j^2/(z-x_j)^2)$. The cost of stopping at $i$,
+integrated against $(z-x_i)^{-2}$, is $2\pi/D_i$.
+For the cost of passing $j$ on the way to $i$ we have
+$|z-x_i|\ge |x_i-x_j|/2$ and $\int k_j=2\pi D_j$. Both integrals
+follow from $\int_\R\log(1+1/x^2)\dd x=2\pi$, by parts.
+The probability estimate in \cite[Section 5]{H} gives \eqref{wide}.
+
+Suppose that on every subset of at most $2K$ points of a list we
+have a bound $|H|\le\sum_i w_i P_i$ for all coefficients, with
+the $P_i\ge0$ and $b_i$ fixed throughout. Then
+\begin{equation}\label{windows}
+                    |H_K|\le3\sum_i w_i P_i.
+\end{equation}
+Indeed, group the original indices into successive intervals of
+$K$ indices. Within each group use the hypothesis directly. Between
+two adjacent groups we can take absolute values. Put $|u_i|$ on
+the left and $\ii |u_j|$ on the right. The full sum on their union
+then has all its terms between the groups nonnegative and all its
+terms within a group zero. It thus bounds the contribution of the
+pairs kept by the cutoff. Each group is charged at most three times.
+This argument works also on a sublist with the original indices.
+
+\subsection{Choosing the widths}
+Put $R=L/t^2$. If $i$ is marked, let
+\[
+  r_i=\min\left(\{R\}\cup\left\{
+     \frac{|x_i-x_j|}{(b_i b_j^3)^{1/4}}:
+        j\text{ lies in a different marked block}\right\}\right),
+\]
+and put $r_i=1$ otherwise. Then $1\le r_i\le R$,
+and for $i,j$ in distinct marked blocks we have
+\begin{equation}\label{geometric}
+                r_i r_j b_i b_j\le(x_i-x_j)^2 .
+\end{equation}
+This follows by multiplying the two constraints. Moreover,
+\begin{equation}\label{adaptive}
+               \sum_i\frac{w_i}{r_i^4}
+                    \ll \Delta+\frac W{R^4}.
+\end{equation}
+Indeed for a marked $i$ bound $r_i^{-4}$ by $R^{-4}$ plus the sum
+of $b_i b_j^3/|x_i-x_j|^4$ over $j$ in the definition. As in
+\eqref{fourthcharge}, the sum over $i$ is covered by the entry
+estimate of \cite[Section 11.1]{H}. Use \eqref{shape} on unmarked
+sites.
+
+Consider a sublist $S$ of cardinality at most $2K$ containing at most
+one site from each marked block. It can contain unmarked sites as well.
+For each $i\in S$ write
+\[
+           A_i=\sum_{j\in S\setminus\{i\}}
+                   \frac{r_j b_i b_j}{(x_i-x_j)^2}.
+\]
+We always have $A_i\ll R$, by the interval argument in the proof
+of \eqref{fourthcharge}. When $i$ is marked we have the better
+bound $A_i\ll L$. The unmarked $j$ cost $O(1)$. For the others
+invert about $x_i$ as in \cite[Section 11.2]{H}, putting
+\[
+           z_j=\frac{b_i}{x_j-x_i},\qquad
+           p_j=\frac{r_j b_i b_j}{(x_i-x_j)^2}.
+\]
+Thus $|z_j|\le1$ and, by \eqref{geometric}, $p_j\le1$ and
+$(z_j-z_k)^2\ge p_jp_k$ for distinct $j,k$. In each range
+$s<p_j\le 2s$ there are at most $1+2/s$ such $j$. The sum of
+the $p_j$ up to $1/(2K)$ is at most one. The remaining dyadic
+ranges cost $O(L)$ in all.
+
+Take $D_i=(t/L)r_i b_i$ in \eqref{wide}, restricted to $S$.
+The coefficient of $w_i$ is
+\[
+      \frac{L}{t r_i}+\frac{4t}L A_i
+                          \ll t+\frac{L^4}{t^7 r_i^4}.
+\]
+For the first term use $L/(tr_i)=tR/r_i$ and
+$y\le1+y^4$ with $y=R/r_i$.
+For the second use $A_i\ll L$ if marked, and otherwise
+$r_i=1$ and $tR/L=1/t$.
+
+\subsection{Removing the restriction on the sublist}
+By \eqref{windows} the same estimate, up to a constant, holds for
+$H_K$ on sublists of \emph{any} size meeting each marked block at
+most once. Independently in each marked block pick one of the
+positions $1,\ldots,43$ uniformly, keeping no point if position
+43 is missing and was picked. Treat unmarked sites as blocks of
+size one. Each pair not in a common block survives with probability
+$43^{-2}$, while each site survives with probability $43^{-1}$.
+Averaging and using \eqref{adaptive} bounds the contribution to
+$H_K$ from all such pairs by
+\[
+     \ll tW+\frac{L^4}{t^7}\left(\Delta+\frac W{R^4}\right)
+                  \ll tW+\frac{L^4\Delta}{t^7}.
+\]
+For pairs in a common block use the first paragraph of the proof
+of Proposition~\ref{truncation}. This proves \eqref{fine}.
+
+For the limit take $t=(L^4\Delta/W)^{1/8}$ once this is at most
+one. For \eqref{sharpwidth} take a sufficiently small absolute
+$t>0$. If $H_K\ge0$, the left side of \eqref{fine} is at least
+$0.042(W_{42}+W_{43})$, and $W-W_{42}-W_{43}\ll\Delta$ by
+\eqref{shape}. Absorbing the term in $tW$ gives $W\ll L^4\Delta$.
+Conversely take a maximizing list on $K$ points, conjugating if
+needed so that $H_K=H\ge0$. By \cite[Theorem 11.1]{H} this gives
+$\Delta/W\ll L^{-4}$.\hfill$\square$
+
+\subsection{Another proof of the obstruction at fixed size}
+
+Take $K=N\ge42$ in the preceding argument, conjugating to make
+$H\ge0$. The estimate on the pairs in different blocks, including
+pairs with an unmarked point, did not use the theorem on phases.
+Within each marked block the full signed sum is at most $\tau W_B$,
+where $\tau=3.1581133<\mu$. Indeed a list of at most $43$ points
+cannot contain a marked block, as one needs an extra site at each
+end. Apply \cite[Corollary 10.1]{H} to the block by itself, noting
+that the spacings can only increase when other sites are removed.
+Consequently
+\[
+     \mu W-\Delta=H\le\tau W+
+          O\left(tW+\frac{(1+\log(2N))^4}{t^7}\Delta\right).
+\]
+Fixing $t$ small enough gives $W\ll(\log N)^4\Delta$. Thus the
+first half of \cite[Theorem 11.1]{H} also follows from the cost
+of entering a block and the elementary estimate \eqref{wide}.
+\begin{thebibliography}{9}
+\bibitem{H} Z.~K.~Li and J.~Madrid,
+\emph{The sharp constant in the Montgomery--Vaughan weighted Hilbert
+inequality}, accompanying preprint.
+\end{thebibliography}
+\end{document}

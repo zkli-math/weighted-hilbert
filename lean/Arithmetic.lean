@@ -1,0 +1,2 @@
+import Arithmetic.RegularVerification
+import Arithmetic.TabVerification

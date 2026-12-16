@@ -1,0 +1,19 @@
+name = "weighted_hilbert"
+version = "0.1.0"
+defaultTargets = ["WeightedHilbert"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Arithmetic"
+precompileModules = true
+moreLeancArgs = ["-O3"]
+
+[[lean_lib]]
+name = "Verified"
+
+[[lean_lib]]
+name = "WeightedHilbert"

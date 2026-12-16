@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 385" role="img" aria-labelledby="title desc">
+<title id="title">How the two lengths determine the minimum</title>
+<desc id="desc">Near t = 0.964494, the increasing test for length 42 crosses the decreasing test for length 43. Their maximum is smallest at this crossing.</desc>
+<rect width="850" height="385" fill="#fbfaf7" rx="8"/>
+<g font-family="system-ui, sans-serif" font-size="16" fill="#163856">
+<text x="49" y="36" font-size="18">10⁹ (fₙ(t) − 3.158113)</text>
+<path d="M 106 281.0 H 756" fill="none" stroke="#c9ced0"/>
+<text x="90" y="286.0" text-anchor="end">0</text>
+<path d="M 106 181.0 H 756" fill="none" stroke="#c9ced0"/>
+<text x="90" y="186.0" text-anchor="end">500</text>
+<path d="M 106 81.0 H 756" fill="none" stroke="#c9ced0"/>
+<text x="90" y="86.0" text-anchor="end">1000</text>
+<path d="M 427.2231711793639 211.2 V 331" stroke="#718290" stroke-dasharray="4 4"/>
+<path d="M 106 56 V 331 H 756" stroke="#718290" fill="none"/>
+<polyline fill="none" stroke="#00565d" stroke-width="3.2" points="106.0000,278.400 138.5000,273.400 171.0000,267.800 203.5000,262.000 236.0000,255.800 268.5000,249.000 301.0000,242.000 333.5000,234.600 366.0000,226.800 398.5000,218.800 427.2232,211.200 431.0000,210.200 463.5000,201.200 496.0000,192.000 528.5000,182.200 561.0000,172.200 593.5000,161.800 626.0000,151.000 658.5000,139.800 691.0000,128.200 723.5000,116.200 756.0000,104.000"/>
+<text x="766" y="109.0" fill="#00565d" font-weight="600">n = 42</text>
+<polyline fill="none" stroke="#923810" stroke-width="3.2" stroke-dasharray="10 6" points="106.0000,66.800 138.5000,83.000 171.0000,99.000 203.5000,114.400 236.0000,129.600 268.5000,144.400 301.0000,158.800 333.5000,172.800 366.0000,186.400 398.5000,199.800 427.2232,211.200 431.0000,212.600 463.5000,225.200 496.0000,237.200 528.5000,249.000 561.0000,260.400 593.5000,271.400 626.0000,282.000 658.5000,292.200 691.0000,302.200 723.5000,311.600 756.0000,320.800"/>
+<text x="766" y="325.8" fill="#923810" font-weight="600">n = 43</text>
+<circle cx="427.2231711793639" cy="211.2" r="6.3" stroke="#fbfaf7" stroke-width="2" fill="#163856"/>
+<text x="427.2231711793639" y="138" text-anchor="middle">minimum of the maximum</text>
+<path d="M 427.2231711793639 150 V 198.2" stroke="#163856" stroke-width="1.25"/>
+<text x="106" y="359" text-anchor="middle">0.964</text>
+<text x="427.2231711793639" y="359" text-anchor="middle">a ≈ 0.964494</text>
+<text x="756" y="359" text-anchor="middle">0.965</text>
+<text x="792" y="359" font-style="italic">t</text>
+</g>
+</svg>

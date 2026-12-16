@@ -1,0 +1,320 @@
+% Companion note. Compile twice with pdflatex.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in,headheight=14pt,headsep=14pt]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,56,86}
+\usepackage[hypertexnames=false,colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={A short route below 3.2 in the weighted Hilbert inequality},
+ pdfauthor={Zane Kun Li and Jos\'e Madrid}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pv}{\operatorname{p.v.}\!}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{1.32em}
+\raggedbottom
+\begin{document}
+\markboth{ZANE KUN LI AND JOS\'E MADRID}{A SHORT ROUTE BELOW 3.2}
+\thispagestyle{plain}
+\section*{A short route below 3.2 in the weighted Hilbert inequality}
+\begin{center}
+\textsc{Zane Kun Li and Jos\'e Madrid}
+\end{center}
+
+In 1982 Montgomery \cite[p.~12]{M} reported an unpublished bound of
+$3.2$ due to Selberg. Here we give a proof of a slightly stronger
+bound. It can be checked by hand. The method is a simple case of
+the one in \cite{LM}, but the argument below is independent.
+
+\begin{theorem}
+Let $N\ge2$, $x_1<\cdots<x_N$ be real, $b_j=\min_{k\ne j}|x_j-x_k|$
+and $u_1,\ldots,u_N$ be complex. Then
+\[
+ \left|\sum_{j\ne k}\frac{\overline{u_j}u_k}{x_j-x_k}\right|
+ \le \frac{10.018}{\pi}\sum_j\frac{|u_j|^2}{b_j},
+                  \qquad \frac{10.018}{\pi}<3.19 .
+\]
+Both orders of each pair are included. Retain all points in computing
+$b_j$, even the ones with $u_k=0$.
+\end{theorem}
+
+\section{A logarithmic inequality}
+Put $H=\ii\sum_{j\ne k}\overline{u_j}u_k/(x_j-x_k)$, which is real.
+For any measurable $Q_j(x)>0$ with $\sum_j Q_j(x)\le1$ we claim
+\begin{equation}\label{dual}
+ 2\pi|H|\le\sum_j |u_j|^2\int_\R
+                   \frac{-\log Q_j(x)}{(x-x_j)^2}\dd x .
+\end{equation}
+Conjugation reverses the sign of $H$, so it suffices to bound $H$.
+Omit terms with $u_j=0$, retaining all sites. We may assume the
+remaining integrals on the right are finite and some $u_j\ne0$. Write
+\[
+   f(x)=\sum_j\frac{u_j}{x-x_j},\qquad
+   d_j(x)=\frac{|u_j|^2}{(x-x_j)^2}.
+\]
+At almost every $x$ the inequality $\log v\le v-1$ gives
+\[
+ \sum_j d_j\log\frac{Q_j|f|^2}{d_j}
+                 \le |f|^2-\sum_j d_j .
+\]
+The right side has integral zero in the principal value sense. Indeed
+each cross term is a constant times a difference of two simple poles.
+Here we delete equal intervals about each pole and take the limit as
+their lengths tend to zero.
+
+Thus it suffices to show, for $u_j\ne0$, that
+\begin{equation}\label{logf}
+ \frac{1}{2\pi}\pv\int_\R\log\frac{|f(x)|^2}{d_j(x)}
+                \frac{\dd x}{(x-x_j)^2}
+ \ge \re t_j,\qquad t_j=\frac{\ii}{u_j}\sum_{k\ne j}\frac{u_k}{x_j-x_k}.
+\end{equation}
+Indeed $\sum_j |u_j|^2t_j=H$. With $x=x_j-1/w$, the left side is
+the symmetric integral of $\log |g(w)|^2$ divided by $2\pi$, where
+\[
+             g(w)=\frac{(x-x_j)f(x)}{u_j}
+                    =1+\frac{\ii t_j}w+O(w^{-2}).
+\]
+All poles of $g$ are real. Factoring numerator and denominator, we
+find that this integral, with the factor $1/(2\pi)$, is
+\[
+    \sum_{g(\zeta)=0}|\im\zeta|\ge-\sum_{g(\zeta)=0}\im\zeta
+        =\re t_j ,
+\]
+counting multiplicities. Indeed, translating $\log|w|$ by a fixed
+amount leaves its integral over $[-R,R]$ unchanged up to
+$o(1)$ as $R\to\infty$, by comparing the two ends. These real
+logarithms cancel in pairs, and
+$\int_\R\log(1+h^2/w^2)\dd w=2\pi|h|$ by parts. The last equality
+follows by comparing coefficients at infinity. This proves \eqref{dual}.
+\section{In which order should we visit the points?}
+
+Fix $x$. Visit the points in order of increasing distance from $x$.
+When we get to $x_j$, pass it with probability $e^{-k(v)}$, where
+$v=|x-x_j|/b_j$, and otherwise stop. We shall choose the same positive
+function $k$ for all the points. Let $Q_j(x)$ be the probability of
+stopping at $x_j$. Away from ties and poles,
+\[
+ -\log Q_j(x)=F(k(|x-x_j|/b_j))
+     +\sum_{|x-x_i|<|x-x_j|} k(|x-x_i|/b_i),
+ \qquad F(z)=-\log(1-e^{-z}).
+\]
+At the finitely many exceptions set $Q_j(x)=1/N$. There is no harm
+in sometimes passing every point, since we only need $\sum Q_j\le1$.
+
+Translate $x_j$ to zero and consider the positive half of its integral
+in \eqref{dual}. The first term costs $A/b_j$, where
+\[
+               A=\int_0^\infty F(k(v))\frac{\dd v}{v^2}.
+\]
+A point at $d>0$ with spacing $r$ is visited earlier precisely when
+$x>d/2$. On putting $x=d\pm rv$, its cost becomes
+\[
+ \frac{r}{d^2}J(r/d),\qquad
+ J(y)=\int_0^\infty\frac{k(v)}{(1+yv)^2}\dd v+
+            \int_0^{1/(2y)}\frac{k(v)}{(1-yv)^2}\dd v .
+\]
+Here $0<r/d\le1$. If $(1+y)J(y)\le B$ on $(0,1]$, this cost is
+at most $B(1/d-1/(d+r))$. These differences telescope, or better,
+since the intervals $[d,d+r]$ have disjoint interiors in
+$[b_j,\infty)$. The half integral is at most $(A+B)/b_j$.
+By reflection and \eqref{dual} the constant is at most $(A+B)/\pi$.
+
+\smallskip
+We are left with a problem in one variable. In reciprocal coordinates
+$t=1/(2v)$ write $k(v)=K(t)$. We will take
+\begin{equation}\label{choice}
+ K(t)=\begin{cases}
+       t^2(t^2-3\log t),&0<t<1,\\[2pt]
+       \displaystyle\log\frac{t^2+1/3}{25/49+1/3},&1\le t.
+       \end{cases}
+\end{equation}
+Why such a choice? Very close to a point we want to pass it with
+probability of order $v^2$, so that its own stopping cost is small.
+This explains the second line. We allow a jump at $v=1/2$, the
+first place where a neighbor could be closer. Far from the point
+we want $k(v)$ small, but there is another consideration. We would
+like $J(y)$ to follow $B/(1+y)$ closely. In particular we want
+a negative linear term at zero, despite the opposite signs in the
+two denominators. We will see that the logarithm in the first line
+gives just such a term.
+
+We will prove
+\begin{equation}\label{claims}
+           A<4.3825,\qquad (1+y)J(y)<5.635\quad(0<y\le1).
+\end{equation}
+The sum of these two bounds is less than $10.018$.
+
+\section{The cost of stopping}
+
+We have $A=2\int_0^\infty F(K(t))\dd t$. The part with $t\ge1$ is
+\[
+ 2\int_1^\infty\log\frac{t^2+1/3}{t^2-25/49}\dd t
+  = 2\log\frac{18}{49}+\frac{2\pi}{3\sqrt3}+\frac{10}7\log 6<1.766
+\]
+by integration by parts. On $0<t<1$ we have $0<K(t)<1$, since
+$K'(t)=t(4t^2-6\log t-3)\ge t^3$ by $-2\log t\ge1-t^2$.
+For $0<z\le1$,
+\[
+ F(z)=-\log z+\frac z2-\log\frac{2\sinh(z/2)}z
+                \le-\log z+\frac z2-\frac{z^2}{25}.
+\]
+Indeed the quotient is at least $1+z^2/24$, and
+$\log(1+s)\ge s/(1+s)$ for $s\ge0$.
+
+To estimate the term $-\log K(t)$ write
+$h(t)=\log(t^2-3\log t)$. This is convex on $(0,1]$. In fact
+\begin{align*}
+ t^2(t^2-3\log t)^2 h''(t)
+   &=15t^2-2t^4-9-(6t^2+9)\log t\\
+   &\ge\frac{9-27t+27t^2+3t^3-2t^4-2t^5}{1+t}>0
+\end{align*}
+by $-\log t\ge2(1-t)/(1+t)$. The quadratic in the numerator is at
+least $9/4$ and the remaining terms are at least $-1$.
+On the ten intervals $[i^2/100,(i+1)^2/100]$ for $0\le i<10$
+the values of $1000h$ at the midpoints exceed, in order,
+\[
+       2766,\quad 2403,\quad 2104,\quad 1833,\quad 1567,\quad
+       1296,\quad 1010,\quad 709,\quad 399,\quad 111.
+\]
+Multiplying by the lengths and adding gives
+$\int_0^1 h(t)\dd t>0.94342$. Thus the remaining part of $A$ is
+\begin{align*}
+ 2\int_0^1 F(K(t))\dd t
+ &\le 4-2\int_0^1 h(t)\dd t+\int_0^1 K(t)\dd t
+                          -\frac2{25}\int_0^1 K(t)^2\dd t\\
+ &<4-2(0.94342)+\frac8{15}
+           -\frac2{25}\left(\frac19+\frac6{49}+\frac{18}{125}\right)
+ <2.6165 .
+\end{align*}
+This proves the first part of \eqref{claims}.
+
+\section{The cost of passing}
+Put $G(t)=K(t)/t^2$ and $J(0)=\int_0^\infty G(t)\dd t$.
+Changing variables in the two integrals for $J$ gives
+\begin{align}
+ J(y)-J(0)&=\int_0^\infty G(t)\,W(t/y)\dd t,\label{Wformula}\\
+ W(s)&=\frac12\left(\frac{s}{s+1/2}\right)^2
+       +\frac{\one_{s>1}}2\left(\frac{s}{s-1/2}\right)^2-1 .\notag
+\end{align}
+We interpret the second summand as zero for $s\le1$. The following
+three integrals are what we need, all taken over $0<s<\infty$,
+\begin{equation}\label{moments}
+ \int W(s)\dd s=0,\quad
+ I:=\int W(s)\log s\dd s=\frac12+\frac{\pi^2}8,\quad
+ \int\left(s^2 W(s)-\frac34\right)\dd s=-\frac23 .
+\end{equation}
+Here are details of the computation. For the last integral in
+\eqref{moments}, partial fractions give $-3/4-(\log3)/4$ below one
+and $1/12+(\log3)/4$ above. For the first two, use
+\[
+ 2\int_0^s W(v)\dd v=
+ \begin{cases}
+ -2s^2/(1+2s)-\log(1+2s), &s\le1,\\
+ \log\frac{2s-1}{2s+1}-\frac1{4s-2}-\frac1{4s+2},&s\ge1 .
+ \end{cases}
+\]
+This tends to zero at infinity. Integrate by parts against $\log s$.
+The rational terms give $1$ in $2I$. On writing
+\[
+      P(x)=\int_0^x\frac{\log(1+v)}v\dd v,\qquad
+      L(x)=-\int_0^x\frac{\log(1-v)}v\dd v
+\]
+for $x\ge0$ and $0\le x\le1$ respectively, the other terms give
+\[
+ 2I-1=P(2)+P(1/2)+L(1/2)
+   =2P(1)+\tfrac12\log^2 2+L(1/2)=\frac{\pi^2}4 .
+\]
+In the second equality substitute $v\mapsto1/v$ between $1$ and $2$.
+For the last, $L(1)=2P(1)=\sum_{n\ge1}1/n^2=\pi^2/6$ by the series
+for the logarithm and Parseval applied to $x$ on $(-\pi,\pi)$.
+Differentiation gives $L(x)+L(1-x)=L(1)-\log x\log(1-x)$.
+
+\smallskip
+It remains to put \eqref{choice} into \eqref{Wformula}. Write
+\[
+ V_m=\int_1^\infty\frac{K(t)}{t^{2m+2}}\dd t
+       =\frac{d+2U_m}{2m+1},\qquad
+ d=\log(49/31),\qquad U_m=\int_0^1\frac{x^{2m}}{1+x^2/3}\dd x
+\]
+for $m\ge0$, integrating by parts and then putting $x=1/t$.
+In particular $J(0)=10/3+V_0$. Since
+$W(s)=\sum_{m\ge1}(2m+1)/(2s)^{2m}$ for $s>1$, we get
+\begin{equation}\label{power}
+\begin{split}
+ J(y)&=J(0)-3Iy-\frac23 y^3\\
+ &\quad+\sum_{m\ge1}(2m+1)\left(\frac y2\right)^{2m}
+       \left(V_m+\frac3{(2m-1)^2}-\frac1{2m-3}\right).
+\end{split}
+\end{equation}
+Indeed, extend the term $-3\log t$ from $t<1$ to the whole line
+$t>0$. It contributes $-3Iy$ by the first two moments. Removing
+the tail $t>1$ gives the term $3/(2m-1)^2$ in parentheses.
+Similarly,
+\[
+ \int_0^1 t^2W(t/y)\dd t=\frac34 y^2-\frac23 y^3
+       -\int_1^\infty\left(t^2W(t/y)-\frac34 y^2\right)\dd t .
+\]
+The last integral has a series starting at $m=2$. The term
+$3y^2/4$ accounts for $m=1$ in $-1/(2m-3)$.
+Finally $G$ on $t>1$ contributes $V_m$. All these series may be
+integrated termwise by positivity after the indicated subtractions.
+\smallskip
+The terms with $m\ge2$ in \eqref{power} are negative. In fact, put
+$p=2m-3>0$. Since $d<1/2$ and $U_m\le1/(2m+1)$,
+\[
+       pV_m\le\frac p{2(p+4)}+\frac{2p}{(p+4)^2}\le\frac12,
+       \qquad \frac{3p}{(p+2)^2}\le\frac38 .
+\]
+We may therefore stop at $m=4$. Using
+$U_0=\pi\sqrt3/6$ and $U_m=3(1/(2m-1)-U_{m-1})$ gives
+\begin{align*}
+ J(y)\le q(y)&:=5.605-5.201y+3.2542y^2-\tfrac23y^3\\
+ &\hspace{35mm}{}-0.1594y^4-0.0126y^6-0.0024y^8 .
+\end{align*}
+To see that $(1+y)q(y)<5.635$ throughout $[0,1]$, subtract a square
+which is small near the two places where the bound is close. Set
+\[
+       D(y)=5.635-(1+y)q(y)
+                   -\left(y^2-\frac98 y+\frac17\right)^2 .
+\]
+The coefficients of $5880000(1+x)^9 D(x/(1+x))$ in increasing order
+are all positive. They are
+\begin{gather*}
+ 56400,\quad 22080,\quad 471549,\quad 5435507,\quad 15817865,\\
+ 20559007,\quad 12836271,\quad 3189593,\quad 12427,\quad 2437 .
+\end{gather*}
+This includes the endpoint $y=1$ by the leading coefficient.
+Thus \eqref{claims} holds and the theorem follows.
+
+\smallskip\noindent
+\emph{Checking the numbers.}
+All decimals used as bounds are rational. For the logarithms one
+can invert and reduce by powers of two to $1\le x\le2$. Put
+$w=(x-1)/(x+1)$. Then
+\[
+   0\le\log x-2\sum_{j=0}^{11}\frac{w^{2j+1}}{2j+1}
+          \le w^{25}
+\]
+by the geometric series and $w\le1/3$. We used
+$3.14159265<\pi<3.14159266$ and $1.73205080<\sqrt3<1.73205081$.
+The first pair follows, for example, from the alternating series in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$, and the second by squaring.
+The optional script \texttt{checks/elementary.py} repeats all rational
+comparisons with the Python standard library.
+
+\begin{thebibliography}{9}
+\bibitem{LM} Z.~K.~Li and J.~Madrid,
+\emph{The sharp constant in the Montgomery--Vaughan weighted Hilbert
+inequality}, accompanying preprint, Sections~2 and~5.
+\bibitem{M} H.~L.~Montgomery,
+\href{https://oda.mfo.de/bitstream/handle/mfo/1061/full-text.pdf?isAllowed=y&sequence=1}{Hilbert's inequality},
+\emph{Analytische Zahlentheorie}, Tagungsbericht 41/1982,
+Mathematisches Forschungsinstitut Oberwolfach, p.~12 ff.
+\end{thebibliography}
+\end{document}

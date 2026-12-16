@@ -1,0 +1,3 @@
+NumPy 2.5.3
+Center and right half, 3614 rows
+Rows differing from points.txt after rounding: 0

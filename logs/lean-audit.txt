@@ -1,0 +1,808 @@
+WeightedHilbert.Bearing.argumentLaw : Bearing.ArgumentLaw
+WeightedHilbert.Bearing.phases_of_checks {m : ℕ} {f : Tab.Data.Files} {a μ : ℝ} (hr : Regular.verify m = true)
+  (ht : Tab.Data.verify f = true) (hc : Crossing a μ) : Bearing.PhaseEstimate a μ
+def WeightedHilbert.Bearing.PhaseEstimate : ℝ → ℝ → Prop :=
+fun a μ =>
+  ∃ C,
+    0 < C ∧
+      ∀ {n : ℕ} {x b : Fin n → ℝ},
+        2 ≤ n →
+          StrictMono x →
+            Nearest x b →
+              ∀ (u : Fin n → ℂ),
+                ∃ γ,
+                  (∀ (B : Profile.Block b), ‖γ B‖ = 1) ∧
+                    ∑ B, Bearing.blockError u a B (γ B) ≤ C * Bearing.defect x b u μ
+def WeightedHilbert.Bearing.blockError : {n : ℕ} → {b : Fin n → ℝ} → (Fin n → ℂ) → ℝ → Profile.Block b → ℂ → ℝ :=
+fun {n} {b} u a B γ =>
+  ∑ i, ‖u (B.site i) / ↑√(b (B.site i)) - γ * ↑(Profile.rms (B.weights u) (B.model a)) * Bearing.target a i‖ ^ 2
+def WeightedHilbert.Bearing.target : {k : ℕ} → ℝ → Fin k → ℂ :=
+fun {k} a i => Mixture.vector k a i * Bearing.cis (Bearing.shift a i)
+def WeightedHilbert.Bearing.shift : {k : ℕ} → ℝ → Fin k → ℝ :=
+fun {k} a i => -a * Real.log ((↑↑i + 1) / (↑k - ↑↑i))
+'WeightedHilbert.Bearing.argumentLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Bearing.phases_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WeightedHilbert.Bearing.Band.Local.Estimate : ℝ → ℝ → Prop :=
+fun a μ =>
+  ∃ C,
+    0 < C ∧
+      ∀ {n K : ℕ} {x b : Fin n → ℝ},
+        1 ≤ K →
+          2 ≤ n →
+            StrictMono x →
+              Nearest x b →
+                ∀ (u : Fin n → ℂ) (t : ℝ),
+                  0 < t →
+                    t ≤ 1 →
+                      |Bearing.Band.partialSum x u K -
+                            (blockWeight 42 b u * Bearing.Band.value 42 a K +
+                              blockWeight 43 b u * Bearing.Band.value 43 a K)| ≤
+                        C * (t * W b u + Bearing.Band.Local.lengthLog K ^ 4 * Bearing.defect x b u μ / t ^ 7)
+def WeightedHilbert.Bearing.Band.Local.Obstruction : ℝ → Prop :=
+fun μ =>
+  ∃ c,
+    0 < c ∧
+      ∀ {n K : ℕ} {x b : Fin n → ℝ},
+        1 ≤ K →
+          2 ≤ n →
+            StrictMono x →
+              Nearest x b →
+                ∀ (u : Fin n → ℂ),
+                  0 ≤ Bearing.Band.partialSum x u K →
+                    c * W b u ≤ Bearing.Band.Local.lengthLog K ^ 4 * Bearing.defect x b u μ
+def WeightedHilbert.Bearing.Band.Local.lengthLog : ℕ → ℝ :=
+fun K => 1 + Real.log (2 * ↑K)
+WeightedHilbert.Bearing.Band.Local.Pricing.arbitrary_widths {ι : Type} [Fintype ι] {x d : ι → ℝ}
+  (hx : Function.Injective x) (hd : ∀ (i : ι), 0 < d i) (u : ι → ℂ) :
+  |H x u| ≤ ∑ i, mass u i * Bearing.Band.Local.Pricing.budget x d i
+'WeightedHilbert.Bearing.Band.Local.Pricing.arbitrary_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.Local.cross_of_checks {m : ℕ} {f : Tab.Data.Files} {a μ : ℝ} (hr : Regular.verify m = true)
+  (ht : Tab.Data.verify f = true) (hc : Crossing a μ) : Bearing.Band.Local.CrossEstimate μ
+'WeightedHilbert.Bearing.Band.Local.cross_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.Local.estimate_of_checks {m : ℕ} {f : Tab.Data.Files} {a μ : ℝ}
+  (hr : Regular.verify m = true) (ht : Tab.Data.verify f = true) (hc : Crossing a μ) : Bearing.Band.Local.Estimate a μ
+'WeightedHilbert.Bearing.Band.Local.estimate_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.Local.tracking {a μ : ℝ} {m : ℕ} {f : Tab.Data.Files} (hr : Regular.verify m = true)
+  (ht : Tab.Data.verify f = true) (hc : Crossing a μ) {N : ℕ → ℕ} (hn : ∀ (j : ℕ), 2 ≤ N j)
+  {x b : (j : ℕ) → Fin (N j) → ℝ} (hx : ∀ (j : ℕ), StrictMono (x j)) (hb : ∀ (j : ℕ), Nearest (x j) (b j))
+  {u : (j : ℕ) → Fin (N j) → ℂ} (hu : ∀ (j : ℕ), u j ≠ 0) {K : ℕ → ℕ} (hk : ∀ (j : ℕ), 1 ≤ K j)
+  (h :
+    Filter.Tendsto
+      (fun j => Bearing.Band.Local.lengthLog (K j) ^ 4 * (Bearing.defect (x j) (b j) (u j) μ / W (b j) (u j)))
+      Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun j => Bearing.Band.partialSum (x j) (u j) (K j) / W (b j) (u j) - Bearing.Band.prediction a (K j))
+    Filter.atTop (nhds 0)
+'WeightedHilbert.Bearing.Band.Local.tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.Local.obstruction_of_checks {m : ℕ} {a μ : ℝ} {f : Tab.Data.Files}
+  (hr : Regular.verify m = true) (ht : Tab.Data.verify f = true) (hc : Crossing a μ) : Bearing.Band.Local.Obstruction μ
+'WeightedHilbert.Bearing.Band.Local.obstruction_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.Local.sharp :
+  ∃ C,
+    0 < C ∧
+      ∀ (K : ℕ),
+        2 ≤ K →
+          ∃ x b u,
+            StrictMono x ∧
+              Nearest x b ∧
+                u ≠ 0 ∧
+                  0 ≤ Bearing.Band.partialSum x u K ∧
+                    Bearing.Band.Local.lengthLog K ^ 4 * Bearing.defect x b u answer ≤ C * W b u
+'WeightedHilbert.Bearing.Band.Local.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.Local.alternate_rate {m : ℕ} {a μ : ℝ} {f : Tab.Data.Files} (hr : Regular.verify m = true)
+  (ht : Tab.Data.verify f = true) (hc : Crossing a μ) :
+  ∃ c,
+    0 < c ∧
+      ∀ {n : ℕ} {x b : Fin n → ℝ},
+        42 ≤ n → StrictMono x → Nearest x b → ∀ (u : Fin n → ℂ), c * W b u ≤ Real.log ↑n ^ 4 * (μ * W b u - |H x u|)
+'WeightedHilbert.Bearing.Band.Local.alternate_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WeightedHilbert.Bearing.Band.term : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℂ) → ℕ → Fin n → Fin n → ℝ :=
+fun {n} x u K i j => if i < j ∧ ↑j ≤ ↑i + K then 2 * ((starRingEnd ℂ) (u i) * u j).im / (x j - x i) else 0
+def WeightedHilbert.Bearing.Band.partialSum : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℂ) → ℕ → ℝ :=
+fun {n} x u K => ∑ i, ∑ j, Bearing.Band.term x u K i j
+def WeightedHilbert.Bearing.Band.value : ℕ → ℝ → ℕ → ℝ :=
+fun k a K => Bearing.Band.partialSum (grid k) (Bearing.target a) K / Mixture.total k a
+def WeightedHilbert.Bearing.Band.prediction : ℝ → ℕ → ℝ :=
+fun a K => Mixture.share a * Bearing.Band.value 42 a K + (1 - Mixture.share a) * Bearing.Band.value 43 a K
+def WeightedHilbert.Bearing.Band.NearPairs : ℝ → ℝ → Prop :=
+fun a μ =>
+  ∃ C,
+    0 < C ∧
+      ∀ {n : ℕ} {x b : Fin n → ℝ},
+        2 ≤ n →
+          StrictMono x →
+            Nearest x b →
+              ∀ (u : Fin n → ℂ) (K : ℕ) (t : ℝ),
+                1 ≤ K →
+                  0 < t →
+                    t ≤ 1 →
+                      |Bearing.Band.partialSum x u K -
+                            (blockWeight 42 b u * Bearing.Band.value 42 a K +
+                              blockWeight 43 b u * Bearing.Band.value 43 a K)| ≤
+                        C * (↑K * t * W b u + Bearing.defect x b u μ / t ^ 3)
+WeightedHilbert.Bearing.Band.nearPairs_of_checks {m : ℕ} {a μ : ℝ} {f : Tab.Data.Files} (hr : Regular.verify m = true)
+  (ht : Tab.Data.verify f = true) (hc : Crossing a μ) : Bearing.Band.NearPairs a μ
+'WeightedHilbert.Bearing.Band.nearPairs_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.tracking_of_checks {a μ : ℝ} {m : ℕ} {f : Tab.Data.Files} (hr : Regular.verify m = true)
+  (ht : Tab.Data.verify f = true) (hc : Crossing a μ) {N : ℕ → ℕ} (hn : ∀ (j : ℕ), 2 ≤ N j)
+  {x b : (j : ℕ) → Fin (N j) → ℝ} (hx : ∀ (j : ℕ), StrictMono (x j)) (hb : ∀ (j : ℕ), Nearest (x j) (b j))
+  {u : (j : ℕ) → Fin (N j) → ℂ} (hu : ∀ (j : ℕ), u j ≠ 0) {K : ℕ → ℕ} (hk : ∀ (j : ℕ), 1 ≤ K j)
+  (h :
+    Filter.Tendsto (fun j => ↑(K j) ^ 3 * (Bearing.defect (x j) (b j) (u j) μ / W (b j) (u j))) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun j => Bearing.Band.partialSum (x j) (u j) (K j) / W (b j) (u j) - Bearing.Band.prediction a (K j))
+    Filter.atTop (nhds 0)
+'WeightedHilbert.Bearing.Band.tracking_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.Check.negative {n : ℕ} {a μ : ℝ} (hc : Crossing a μ) (hn : n = 42 ∨ n = 43) {i j : Fin n}
+  (hij : i < j) : ((starRingEnd ℂ) (Bearing.target a i) * Bearing.target a j).im < 0
+'WeightedHilbert.Bearing.Band.Check.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.prediction_digits {a μ : ℝ} (hc : Crossing a μ) :
+  -0.6275909926816 < Bearing.Band.prediction a 42 ∧ Bearing.Band.prediction a 42 < -0.6275909926812
+'WeightedHilbert.Bearing.Band.prediction_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.short_negative {a μ : ℝ} (hc : Crossing a μ) {S : ℕ → ℝ} {K : ℕ → ℕ}
+  (hk : ∀ (j : ℕ), 1 ≤ K j)
+  (h : Filter.Tendsto (fun j => S j - Bearing.Band.prediction a (K j)) Filter.atTop (nhds 0)) :
+  ∀ᶠ (j : ℕ) in Filter.atTop, S j < -42e-3
+'WeightedHilbert.Bearing.Band.short_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Bearing.Band.full_limit {a : ℝ} {S : ℕ → ℝ} {K : ℕ → ℕ} (hk : ∀ᶠ (j : ℕ) in Filter.atTop, 42 ≤ K j)
+  (h : Filter.Tendsto (fun j => S j - Bearing.Band.prediction a (K j)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto S Filter.atTop (nhds (Bearing.Band.prediction a 42))
+'WeightedHilbert.Bearing.Band.full_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedHilbert.Exterior.price_far {ι : Type} [Fintype ι] {x : ι → ℝ} {u : ι → ℂ} {a y : ℝ} (hx : Function.Injective x)
+  (hmax : IsPhaseMax x 1 u) (ha : ∀ (i : ι), a < x i) (hy : 0 < y) (h : ∀ (i : ι), Exterior.invDist x a i ≤ y) :
+  (∫ (r : ℝ) in Set.Ioi 0, Exterior.price x (mass u) a r) / (2 * Real.pi) - Exterior.speed x u a ∈
+    Set.Icc 0 ((∑ i, mass u i) ^ 2 * y ^ 5)
+WeightedHilbert.Exterior.saving {n : ℕ} {v : Fin n → ℂ} {a y : ℝ} (hn : 33 ≤ n) (hn' : n ≤ 55) (ha : TestPoint a)
+  (hv : (Regular.Q n a (regularLevel n a)) v = 1) (i : Fin n) (hi : ↑i = 0) (hy : y ∈ Set.Ioc 0 (1 / 200)) :
+  Stopping.B (Regular.ray (mass v) (2 * Real.pi * a) i) (Regular.ray (mass v) (2 * Real.pi * a) i.rev) y 1 +
+      1000 * Real.pi * Exterior.parameter n y ^ 4 / y ≤
+    2 * Real.pi * a / (1 - y)
+'WeightedHilbert.Exterior.price_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Exterior.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WeightedHilbert.Paper.Cstar : ℝ :=
+sInf Paper.admissibleConstants
+def WeightedHilbert.Paper.admissibleConstants : Set ℝ :=
+{c |
+  ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+    StrictMono x → ∀ (u : Fin n → ℂ), ‖Paper.sumOff x u‖ ≤ c * ∑ j, ‖u j‖ ^ 2 / Paper.b hn x j}
+def WeightedHilbert.Paper.sumOff : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℂ) → ℂ :=
+fun {n} x u => ∑ j, ∑ k ∈ Finset.univ.erase j, (starRingEnd ℂ) (u j) * u k / ↑(x j - x k)
+def WeightedHilbert.Paper.b : {n : ℕ} → 2 ≤ n → (Fin n → ℝ) → Fin n → ℝ :=
+fun {n} hn x j => (Finset.univ.erase j).inf' ⋯ fun k => |x j - x k|
+def WeightedHilbert.Paper.value : (n : ℕ) → ℝ → (Fin n → ℂ) → ℝ :=
+fun n t u =>
+  (Complex.I * Paper.sumOff (fun j => ↑↑j + 1) u).re + t * ∑ j, (1 / (↑↑j + 1) + 1 / (↑n - ↑↑j)) * ‖u j‖ ^ 2 +
+    ‖∑ j, u j‖ ^ 2 / (t * (↑n + 1))
+def WeightedHilbert.Paper.f : ℕ → ℝ → ℝ :=
+fun n t => sSup (Paper.value n t '' {u | ∑ j, ‖u j‖ ^ 2 = 1})
+WeightedHilbert.Paper.main :
+  IsLeast Paper.admissibleConstants Paper.Cstar ∧
+    315811334913780376569 / 10 ^ 20 < Paper.Cstar ∧
+      Paper.Cstar < 315811334913780376570 / 10 ^ 20 ∧
+        ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+          StrictMono x → ∀ (u : Fin n → ℂ), u ≠ 0 → ‖Paper.sumOff x u‖ < Paper.Cstar * ∑ j, ‖u j‖ ^ 2 / Paper.b hn x j
+WeightedHilbert.Paper.exact :
+  Paper.Cstar = sInf ((fun t => max (Paper.f 42 t) (Paper.f 43 t)) '' Set.Ioi 0) ∧
+    (∃! a, 0 < a ∧ max (Paper.f 42 a) (Paper.f 43 a) = Paper.Cstar) ∧
+      (∃ a,
+          0 < a ∧
+            |a - 0.9644941894941220982833938745136211430401| < 1 / 10 ^ 35 ∧
+              IsAlgebraic ℚ a ∧
+                (minpoly ℚ a).natDegree = 1890 ∧
+                  ℚ⟮a⟯ = ℚ⟮Paper.Cstar⟯ ∧
+                    ∀ (n : ℕ),
+                      0 < n →
+                        Paper.f n a ≤ Paper.Cstar ∧
+                          (Paper.f n a = Paper.Cstar ↔ n = 42 ∨ n = 43) ∧
+                            (n ≠ 42 → n ≠ 43 → Paper.f n a ≤ 31581133 / 10000000)) ∧
+        IsAlgebraic ℚ Paper.Cstar ∧ (minpoly ℚ Paper.Cstar).natDegree = 1890
+WeightedHilbert.Paper.isolation {x : ℝ} (hx : x ∈ Set.Icc (31581133 / 10000000) (31581134 / 10000000)) :
+  (Polynomial.aeval x) (Polynomial.resultant (Algebraic.P 42) (Algebraic.P 43) 43 44) = 0 ↔ x = Paper.Cstar
+WeightedHilbert.Paper.digits :
+  31581133491378037656915644462779165875058433949469487034125973901204150571396395545645739239021536452 / 10 ^ 100 <
+      Paper.Cstar ∧
+    Paper.Cstar <
+      31581133491378037656915644462779165875058433949469487034125973901204150571396395545645739239021536453 / 10 ^ 100
+WeightedHilbert.Paper.blocks :
+  ∃ a,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          ∀ᶠ (t : ℝ) in nhds a,
+            ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+              StrictMono x →
+                ∀ (u : Fin n → ℂ),
+                  ‖Paper.sumOff x u‖ ≤
+                    Paper.f 42 t * part 42 hn x u + Paper.f 43 t * part 43 hn x u +
+                      31581133 / 10000000 * (full hn x u - part 42 hn x u - part 43 hn x u)
+WeightedHilbert.Paper.proportions :
+  ∃ a ω,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          ω = -deriv (Paper.f 43) a / (deriv (Paper.f 42) a - deriv (Paper.f 43) a) ∧
+            5946437364 / 10 ^ 10 < ω ∧
+              ω < 5946437365 / 10 ^ 10 ∧
+                ∀ (N : ℕ → ℕ) (hn : ∀ (k : ℕ), 2 ≤ N k) (x : (k : ℕ) → Fin (N k) → ℝ),
+                  (∀ (k : ℕ), StrictMono (x k)) →
+                    ∀ (u : (k : ℕ) → Fin (N k) → ℂ),
+                      (∀ (k : ℕ), u k ≠ 0) →
+                        Filter.Tendsto (fun k => ‖Paper.sumOff (x k) (u k)‖ / full ⋯ (x k) (u k)) Filter.atTop
+                            (nhds Paper.Cstar) →
+                          Filter.Tendsto (fun k => part 42 ⋯ (x k) (u k) / full ⋯ (x k) (u k)) Filter.atTop (nhds ω) ∧
+                            Filter.Tendsto (fun k => part 43 ⋯ (x k) (u k) / full ⋯ (x k) (u k)) Filter.atTop
+                              (nhds (1 - ω))
+WeightedHilbert.Paper.valley :
+  (∀ (n : ℕ) (hn : 2 ≤ n + 1) (x : Fin (n + 1) → ℝ),
+      StrictMono x →
+        NoPeak (gaps x) → ∀ (u : Fin (n + 1) → ℂ), ‖Paper.sumOff x u‖ ≤ 31581133 / 10000000 * full hn x u) ∧
+    ∃ n₀, ∀ n ≥ n₀, ∃ (hn : 2 ≤ n), ∃ x, StrictMono x ∧ ∃ u, 31581133 / 10000000 * full hn x u < ‖Paper.sumOff x u‖
+WeightedHilbert.Paper.fixed :
+  ∃ a ω,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          ω = -deriv (Paper.f 43) a / (deriv (Paper.f 42) a - deriv (Paper.f 43) a) ∧
+            ∀ᶠ (p : ℝ) in nhds ω,
+              p ∈ Set.Ioo 0 1 ∧
+                ∃ t,
+                  0 < t ∧
+                    have G := fun s => p * Paper.f 42 s + (1 - p) * Paper.f 43 s;
+                    (∀ (s : ℝ), 0 < s → s ≠ t → G t < G s) ∧
+                      (∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+                          StrictMono x →
+                            ∀ (u : Fin n → ℂ),
+                              u ≠ 0 → part 42 hn x u = p * full hn x u → ‖Paper.sumOff x u‖ < G t * full hn x u) ∧
+                        ∀ c < G t,
+                          ∃ n,
+                            ∃ (hn : 2 ≤ n),
+                              ∃ x,
+                                StrictMono x ∧
+                                  ∃ u,
+                                    u ≠ 0 ∧
+                                      part 42 hn x u = p * full hn x u ∧
+                                        part 43 hn x u = (1 - p) * full hn x u ∧ c * full hn x u < ‖Paper.sumOff x u‖
+WeightedHilbert.Paper.quadratic :
+  ∃ a ω,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          ω = -deriv (Paper.f 43) a / (deriv (Paper.f 42) a - deriv (Paper.f 43) a) ∧
+            (have D := deriv (Paper.f 42) a - deriv (Paper.f 43) a;
+              have B := deriv (deriv fun t => ω * Paper.f 42 t + (1 - ω) * Paper.f 43 t) a;
+              0 < D ∧
+                0 < B ∧
+                  Filter.Tendsto (fun p => (Paper.Cstar - Paper.fixedConstant p) / (p - ω) ^ 2) (nhdsWithin ω {ω}ᶜ)
+                    (nhds (D ^ 2 / (2 * B)))) ∧
+              ∃ c,
+                0 < c ∧
+                  ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+                    StrictMono x →
+                      ∀ (u : Fin n → ℂ),
+                        u ≠ 0 →
+                          ‖Paper.sumOff x u‖ / full hn x u +
+                                (Paper.Cstar - 31581133 / 10000000) / 2 *
+                                  ((full hn x u - part 42 hn x u - part 43 hn x u) / full hn x u) +
+                              c * (part 42 hn x u / full hn x u - ω) ^ 2 ≤
+                            Paper.Cstar
+WeightedHilbert.Paper.penalty (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ) (hx : StrictMono x) (u : Fin n → ℂ) (hu : u ≠ 0) :
+  2 * Real.pi * ‖Paper.sumOff x u‖ + 1 / 1000000 * Gap.total x (Paper.b hn x) u <
+    2 * Real.pi *
+      (Paper.Cstar * full hn x u -
+        (Paper.Cstar - 31581133 / 10000000) / 2 * (full hn x u - part 42 hn x u - part 43 hn x u))
+WeightedHilbert.Paper.stability :
+  ∃ a,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+            StrictMono x →
+              ∀ (u : Fin n → ℂ),
+                0 ≤ Profile.distance x (Paper.b hn x) u a ∧
+                  Profile.distance x (Paper.b hn x) u a ≤ 10 ^ 18 * (Paper.Cstar * full hn x u - ‖Paper.sumOff x u‖)
+WeightedHilbert.Paper.phases :
+  ∃ a C,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          0 < C ∧
+            ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+              StrictMono x →
+                ∀ (u : Fin n → ℂ),
+                  ∃ γ,
+                    (∀ (B : Profile.Block (Paper.b hn x)), ‖γ B‖ = 1) ∧
+                      ∑ B, Bearing.blockError u a B (γ B) ≤
+                        C * (Paper.Cstar * full hn x u - (Complex.I * Paper.sumOff x u).re)
+WeightedHilbert.Paper.local_pairs :
+  ∃ a C,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          0 < C ∧
+            ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+              StrictMono x →
+                ∀ (u : Fin n → ℂ) (K : ℕ) (t : ℝ),
+                  1 ≤ K →
+                    0 < t →
+                      t ≤ 1 →
+                        |Bearing.Band.partialSum x u K -
+                              (part 42 hn x u * Bearing.Band.value 42 a K +
+                                part 43 hn x u * Bearing.Band.value 43 a K)| ≤
+                          C *
+                            (t * full hn x u +
+                              Bearing.Band.Local.lengthLog K ^ 4 * (Paper.Cstar * full hn x u - Paper.signed x u) /
+                                t ^ 7)
+WeightedHilbert.Paper.local_limit :
+  ∃ a,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          (-0.6275909926816 < Bearing.Band.prediction a 42 ∧ Bearing.Band.prediction a 42 < -0.6275909926812) ∧
+            ∀ (N : ℕ → ℕ) (hn : ∀ (j : ℕ), 2 ≤ N j) (x : (j : ℕ) → Fin (N j) → ℝ),
+              (∀ (j : ℕ), StrictMono (x j)) →
+                ∀ (u : (j : ℕ) → Fin (N j) → ℂ),
+                  (∀ (j : ℕ), u j ≠ 0) →
+                    ∀ (K : ℕ → ℕ),
+                      (∀ (j : ℕ), 1 ≤ K j) →
+                        Filter.Tendsto
+                            (fun j =>
+                              Bearing.Band.Local.lengthLog (K j) ^ 4 *
+                                ((Paper.Cstar * full ⋯ (x j) (u j) - Paper.signed (x j) (u j)) / full ⋯ (x j) (u j)))
+                            Filter.atTop (nhds 0) →
+                          have S := fun j => Bearing.Band.partialSum (x j) (u j) (K j) / full ⋯ (x j) (u j);
+                          Filter.Tendsto (fun j => S j - Bearing.Band.prediction a (K j)) Filter.atTop (nhds 0) ∧
+                            (∀ᶠ (j : ℕ) in Filter.atTop, S j < -42e-3) ∧
+                              ((∀ᶠ (j : ℕ) in Filter.atTop, 42 ≤ K j) →
+                                Filter.Tendsto S Filter.atTop (nhds (Bearing.Band.prediction a 42)))
+WeightedHilbert.Paper.nonnegative_truncation :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        (∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+            StrictMono x →
+              ∀ (u : Fin n → ℂ) (K : ℕ),
+                1 ≤ K →
+                  0 ≤ Bearing.Band.partialSum x u K →
+                    c * full hn x u ≤ (1 + Real.log (2 * ↑K)) ^ 4 * (Paper.Cstar * full hn x u - Paper.signed x u)) ∧
+          ∀ (K : ℕ) (hk : 2 ≤ K),
+            ∃ x u,
+              StrictMono x ∧
+                u ≠ 0 ∧
+                  0 ≤ Bearing.Band.partialSum x u K ∧
+                    (1 + Real.log (2 * ↑K)) ^ 4 * (Paper.Cstar * full hk x u - Paper.signed x u) ≤ C * full hk x u
+WeightedHilbert.Paper.near_pairs :
+  ∃ a C,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          0 < C ∧
+            ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+              StrictMono x →
+                ∀ (u : Fin n → ℂ) (K : ℕ) (t : ℝ),
+                  1 ≤ K →
+                    0 < t →
+                      t ≤ 1 →
+                        |Bearing.Band.partialSum x u K -
+                              (part 42 hn x u * Bearing.Band.value 42 a K +
+                                part 43 hn x u * Bearing.Band.value 43 a K)| ≤
+                          C * (↑K * t * full hn x u + (Paper.Cstar * full hn x u - Paper.signed x u) / t ^ 3)
+WeightedHilbert.Paper.nearby_limit :
+  ∃ a,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          (-0.6275909926816 < Bearing.Band.prediction a 42 ∧ Bearing.Band.prediction a 42 < -0.6275909926812) ∧
+            ∀ (N : ℕ → ℕ) (hn : ∀ (j : ℕ), 2 ≤ N j) (x : (j : ℕ) → Fin (N j) → ℝ),
+              (∀ (j : ℕ), StrictMono (x j)) →
+                ∀ (u : (j : ℕ) → Fin (N j) → ℂ),
+                  (∀ (j : ℕ), u j ≠ 0) →
+                    ∀ (K : ℕ → ℕ),
+                      (∀ (j : ℕ), 1 ≤ K j) →
+                        Filter.Tendsto
+                            (fun j =>
+                              ↑(K j) ^ 3 *
+                                ((Paper.Cstar * full ⋯ (x j) (u j) - Paper.signed (x j) (u j)) / full ⋯ (x j) (u j)))
+                            Filter.atTop (nhds 0) →
+                          have S := fun j => Bearing.Band.partialSum (x j) (u j) (K j) / full ⋯ (x j) (u j);
+                          Filter.Tendsto (fun j => S j - Bearing.Band.prediction a (K j)) Filter.atTop (nhds 0) ∧
+                            (∀ᶠ (j : ℕ) in Filter.atTop, S j < -42e-3) ∧
+                              ((∀ᶠ (j : ℕ) in Filter.atTop, 42 ≤ K j) →
+                                Filter.Tendsto S Filter.atTop (nhds (Bearing.Band.prediction a 42)))
+WeightedHilbert.Paper.branches :
+  ∃ a,
+    0 < a ∧
+      Paper.f 42 a = Paper.Cstar ∧
+        Paper.f 43 a = Paper.Cstar ∧
+          ∀ᶠ (t : ℝ) in nhds a, 0 < t ∧ ∀ (c : ℝ), Strong t c ↔ (if t ≤ a then Paper.f 43 t else Paper.f 42 t) ≤ c
+def WeightedHilbert.Strings.InteriorLength : {n : ℕ} → (Fin n → ℝ) → Fin n → ℕ → Prop :=
+fun {n} b s m =>
+  ∃ l r,
+    33 ≤ m ∧
+      m ≤ 55 ∧ l ≤ s ∧ s ≤ r ∧ ↑l + m = ↑r + 1 ∧ Strings.ToLeft b l ∧ Strings.ToRight b r ∧ Strings.CloseInside b l r
+def WeightedHilbert.part : {n : ℕ} → ℕ → 2 ≤ n → (Fin n → ℝ) → (Fin n → ℂ) → ℝ :=
+fun {n} k hn x u => ∑ i, if Strings.InteriorLength (spacing hn x) i k then ‖u i‖ ^ 2 / spacing hn x i else 0
+def WeightedHilbert.full : {n : ℕ} → 2 ≤ n → (Fin n → ℝ) → (Fin n → ℂ) → ℝ :=
+fun {n} hn x u => ∑ i, ‖u i‖ ^ 2 / spacing hn x i
+def WeightedHilbert.NoPeak : {n : ℕ} → (Fin n → ℝ) → Prop :=
+fun {n} b => ∀ (i j k : Fin n), i ≤ j → j ≤ k → b j ≤ max (b i) (b k)
+def WeightedHilbert.gaps : {n : ℕ} → (Fin (n + 1) → ℝ) → Fin n → ℝ :=
+fun {n} x i => x i.succ - x i.castSucc
+def WeightedHilbert.Inequality : ℝ → Prop :=
+fun c =>
+  ∀ (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ),
+    StrictMono x →
+      ∀ (u : Fin n → ℂ),
+        ‖∑ i, ∑ j ∈ Finset.univ.erase i, (starRingEnd ℂ) (u i) * u j / ↑(x i - x j)‖ ≤
+          c * ∑ i, ‖u i‖ ^ 2 / spacing hn x i
+def WeightedHilbert.spacing : {n : ℕ} → 2 ≤ n → (Fin n → ℝ) → Fin n → ℝ :=
+fun {n} hn x i => (Finset.univ.erase i).inf' ⋯ fun j => |x i - x j|
+def WeightedHilbert.answer : ℝ :=
+sInf (envelope '' Set.Ioi 0)
+def WeightedHilbert.envelope : ℝ → ℝ :=
+fun t => max (curve 42 t) (curve 43 t)
+def WeightedHilbert.curve : ℕ → ℝ → ℝ :=
+fun n t => sSup (model n t '' vectors n)
+def WeightedHilbert.model : (n : ℕ) → ℝ → (Fin n → ℂ) → ℝ :=
+fun n a u => H (grid n) u + a * diag n u + Complex.normSq (∑ i, u i) / (a * (↑n + 1))
+WeightedHilbert.Paper.finite_maximum (n : ℕ) (hn : 2 ≤ n) :
+  Paper.CN n hn < Paper.CN (n + 1) ⋯ ∧
+    (∃ x u,
+        StrictMono x ∧
+          ClosedGaps n x (Paper.b hn x) ∧
+            (∀ (j : Fin n), u j ≠ 0) ∧ ‖Paper.sumOff x u‖ / ∑ j, ‖u j‖ ^ 2 / Paper.b hn x j = Paper.CN n hn) ∧
+      ∀ (x : Fin n → ℝ),
+        StrictMono x →
+          ∀ (u : Fin n → ℂ),
+            u ≠ 0 → ‖Paper.sumOff x u‖ / ∑ j, ‖u j‖ ^ 2 / Paper.b hn x j = Paper.CN n hn → ∀ (j : Fin n), u j ≠ 0
+WeightedHilbert.Rate.finite_lower : ∃ C, 0 < C ∧ ∀ (N : ℕ), 2 ≤ N → answer - Rate.finiteConstant N ≤ C / Real.log ↑N ^ 4
+WeightedHilbert.Rate.rate_of_checks {m : ℕ} {f : Tab.Data.Files} (hr : Regular.verify m = true)
+  (ht : Tab.Data.verify f = true) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (N : ℕ),
+          2 ≤ N →
+            c / Real.log ↑N ^ 4 ≤ answer - Rate.finiteConstant N ∧ answer - Rate.finiteConstant N ≤ C / Real.log ↑N ^ 4
+def WeightedHilbert.Paper.CN : (n : ℕ) → 2 ≤ n → ℝ :=
+fun n hn => sSup {r | ∃ x u, StrictMono x ∧ u ≠ 0 ∧ ‖Paper.sumOff x u‖ / ∑ j, ‖u j‖ ^ 2 / Paper.b hn x j = r}
+WeightedHilbert.Paper.rate :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (N : ℕ) (hN : 2 ≤ N),
+          c / Real.log ↑N ^ 4 ≤ Paper.Cstar - Paper.CN N hN ∧ Paper.Cstar - Paper.CN N hN ≤ C / Real.log ↑N ^ 4
+WeightedHilbert.main :
+  IsLeast {c | Inequality c} answer ∧
+    315811334913780376569 / 10 ^ 20 < answer ∧ answer < 315811334913780376570 / 10 ^ 20
+WeightedHilbert.exact :
+  IsLeast {c | Inequality c} (sInf (envelope '' Set.Ioi 0)) ∧
+    IsAlgebraic ℚ answer ∧
+      (∃! a, 0 < a ∧ envelope a = answer) ∧
+        ∃ a,
+          0 < a ∧
+            |a - Pencil.c| < 1 / 10 ^ 35 ∧
+              IsAlgebraic ℚ a ∧ ∀ (n : ℕ), 0 < n → curve n a ≤ answer ∧ (curve n a = answer ↔ n = 42 ∨ n = 43)
+WeightedHilbert.sharp_iff (c : ℝ) : Inequality c ↔ answer ≤ c
+WeightedHilbert.weighted_hilbert (n : ℕ) (hn : 2 ≤ n) (x : Fin n → ℝ) (hx : StrictMono x) (u : Fin n → ℂ) (hu : u ≠ 0) :
+  ‖∑ i, ∑ j ∈ Finset.univ.erase i, (starRingEnd ℂ) (u i) * u j / ↑(x i - x j)‖ <
+    answer * ∑ i, ‖u i‖ ^ 2 / spacing hn x i
+WeightedHilbert.explicit_counterexample {c : ℝ} (hc : c < answer) :
+  ∃ n,
+    ∃ (hn : 2 ≤ n),
+      ∃ x,
+        StrictMono x ∧
+          ∃ u,
+            c * ∑ i, ‖u i‖ ^ 2 / spacing hn x i <
+              ‖∑ i, ∑ j ∈ Finset.univ.erase i, (starRingEnd ℂ) (u i) * u j / ↑(x i - x j)‖
+WeightedHilbert.Insertion.two_stages :
+  ∃ a u v,
+    Crossing a answer ∧
+      Insertion.Normalized u a answer ∧
+        Insertion.Normalized v a answer ∧
+          ∀ (c : ℝ),
+            0 ≤ c →
+              c < answer →
+                ∃ M Z,
+                  Insertion.Reach (Insertion.pattern u) Insertion.start M ∧
+                    Insertion.Reach (Insertion.pattern v) M Z ∧
+                      ∃ w b, mass w = Z.family.m ∧ Nearest Z.family.x b ∧ c * W b w < ‖hilbertSum Z.family.x w‖
+WeightedHilbert.Insertion.normalized_unique {n : ℕ} {a : ℝ} (hn : 0 < n) (ha : 0 < a) :
+  ∃! u, Insertion.Normalized u a (curve n a)
+WeightedHilbert.Sieve.primal_iff {A τ : ℝ} (ha : 0 < A) (ht : τ ≤ 1) (ht' : 0 ≤ τ) :
+  Sieve.Primal A τ ↔ Works (Real.pi * A)
+WeightedHilbert.Sieve.periodic_nearest {A : ℝ} (ha : 0 < A) : Sieve.Periodic A ↔ Works (Real.pi * A)
+def WeightedHilbert.Sieve.Fixed.Primal : ℕ → ℝ → ℝ → Prop :=
+fun r A τ =>
+  ∀ (x b : Fin r → ℝ),
+    Sieve.NearestMod x b → ∀ (N : ℕ), 0 < N → ∀ (a : Fin N → ℂ), W (Sieve.D A τ N b) (Sieve.fourier x a) ≤ Sieve.total a
+def WeightedHilbert.Sieve.Fixed.Periodic : ℕ → ℝ → ℝ → Prop :=
+fun r A τ =>
+  ∀ (x b : Fin r → ℝ), Sieve.NearestMod x b → ∀ (u : Fin r → ℂ), ‖Sieve.circleSum x u‖ + τ * Sieve.total u ≤ A * W b u
+def WeightedHilbert.Sieve.Fixed.best : ℕ → ℝ → ℝ :=
+fun r τ => sInf {A | 0 < A ∧ Sieve.Fixed.Periodic r A τ}
+WeightedHilbert.Sieve.Fixed.primal_iff {r : ℕ} {A τ : ℝ} (hr : 2 ≤ r) (ha : 0 < A) (ht : τ ≤ 1) :
+  Sieve.Fixed.Primal r A τ ↔ Sieve.Fixed.Periodic r A τ
+WeightedHilbert.Sieve.Fixed.best_primal {r : ℕ} {τ : ℝ} (hr : 2 ≤ r) (ht : τ ∈ Set.Icc 0 1) :
+  IsLeast {A | 0 < A ∧ Sieve.Fixed.Primal r A τ} (Sieve.Fixed.best r τ)
+WeightedHilbert.Sieve.Fixed.best_periodic {r : ℕ} {τ : ℝ} (hr : 2 ≤ r) (ht : τ ∈ Set.Icc 0 1) :
+  IsLeast {A | 0 < A ∧ Sieve.Fixed.Periodic r A τ} (Sieve.Fixed.best r τ)
+WeightedHilbert.Sieve.Fixed.best_bounds {r : ℕ} {τ : ℝ} (hr : 2 ≤ r) (ht : τ ∈ Set.Icc 0 1) :
+  Rate.finiteConstant r / Real.pi ≤ Sieve.Fixed.best r τ ∧
+    ∀ (m : ℕ), 0 < m → Sieve.Fixed.best r τ ≤ Sieve.Fixed.comparison r m
+WeightedHilbert.Sieve.Fixed.close :
+  ∃ C, 0 < C ∧ ∀ (r : ℕ), 2 ≤ r → ∀ τ ∈ Set.Icc 0 1, answer / Real.pi - Sieve.Fixed.best r τ ≤ C / Real.log ↑r ^ 4
+WeightedHilbert.Sieve.Fixed.rate_of_checks {k : ℕ} {f : Tab.Data.Files} (hv : Regular.verify k = true)
+  (hw : Tab.Data.verify f = true) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (r : ℕ),
+          2 ≤ r →
+            ∀ τ ∈ Set.Icc 0 1,
+              c / Real.log ↑r ^ 4 ≤ answer / Real.pi - Sieve.Fixed.best r τ ∧
+                answer / Real.pi - Sieve.Fixed.best r τ ≤ C / Real.log ↑r ^ 4
+WeightedHilbert.Paper.finite_sieve (r : ℕ) (hr : 2 ≤ r) (τ : ℝ) (ht : τ ∈ Set.Icc 0 1) :
+  IsLeast {A | 0 < A ∧ Sieve.Fixed.Primal r A τ} (Paper.AR r τ) ∧
+    IsLeast {A | 0 < A ∧ Sieve.Fixed.Periodic r A τ} (Paper.AR r τ) ∧
+      Paper.CN r hr / Real.pi ≤ Paper.AR r τ ∧
+        ∀ (m : ℕ) (hm : 0 < m), Paper.AR r τ ≤ (1 / Real.pi + 1 / ↑m + 1 / √↑m) * Paper.CN (m * r) ⋯ + 1 / ↑m
+WeightedHilbert.Paper.sieve_rate :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (r : ℕ),
+          2 ≤ r →
+            ∀ τ ∈ Set.Icc 0 1,
+              c / Real.log ↑r ^ 4 ≤ Paper.Cstar / Real.pi - Paper.AR r τ ∧
+                Paper.Cstar / Real.pi - Paper.AR r τ ≤ C / Real.log ↑r ^ 4
+WeightedHilbert.sharp_insertion : ∃! a, 0 < a ∧ Strong a answer
+WeightedHilbert.Pair.maximum : IsGreatest {z | ∃ u v, 0 < Pair.W u + Pair.W v ∧ Pair.value u v = z} answer
+WeightedHilbert.isolated_answer {x : ℝ} (hx : x ∈ Set.Icc (31581133 / 10000000) (31581134 / 10000000)) :
+  (Polynomial.aeval x) (Polynomial.resultant (Algebraic.P 42) (Algebraic.P 43) 43 44) = 0 ↔ x = answer
+WeightedHilbert.answer_hundred :
+  31581133491378037656915644462779165875058433949469487034125973901204150571396395545645739239021536452 / 10 ^ 100 <
+      answer ∧
+    answer <
+      31581133491378037656915644462779165875058433949469487034125973901204150571396395545645739239021536453 / 10 ^ 100
+WeightedHilbert.answer_degree : (minpoly ℚ answer).natDegree = 1890
+WeightedHilbert.parameter_degree {a : ℝ} (h : Crossing a answer) : (minpoly ℚ a).natDegree = 1890
+WeightedHilbert.Crossing.parameter_mem_field {a : ℝ} (h : Crossing a answer) : a ∈ ℚ⟮answer⟯
+WeightedHilbert.crossing_fields {a : ℝ} (h : Crossing a answer) : ℚ⟮a⟯ = ℚ⟮answer⟯
+WeightedHilbert.resultant_associated : Associated (minpoly ℚ answer) Isolation.answerPolynomial
+WeightedHilbert.resultant_irreducible : Irreducible (Polynomial.resultant (Algebraic.P 42) (Algebraic.P 43) 43 44)
+WeightedHilbert.resultant_degree : (Polynomial.resultant (Algebraic.P 42) (Algebraic.P 43) 43 44).natDegree = 1890
+WeightedHilbert.dirichlet (s : Finset ℕ) (hs : ∀ j ∈ s, 0 < j) (u : ℕ → ℂ) (T : ℝ) :
+  |(∫ (t : ℝ) in 0..T, ‖∑ j ∈ s, u j * Complex.exp (Complex.I * ↑t * ↑(Real.log ↑j))‖ ^ 2) - T * ∑ j ∈ s, ‖u j‖ ^ 2| ≤
+    2 * answer * ∑ j ∈ s, (↑j + 1) * ‖u j‖ ^ 2
+WeightedHilbert.large_sieve {ι : Type} [Fintype ι] {x b : ι → ℝ} (hb : Sieve.NearestMod x b) {N : ℕ} (hn : 0 < N)
+  (a : Fin N → ℂ) :
+  ∑ i, ‖∑ k, a k * Complex.exp (Complex.I * ↑(2 * Real.pi * ↑↑k) * ↑(x i))‖ ^ 2 / (↑N - 1 + answer / Real.pi / b i) ≤
+    ∑ k, ‖a k‖ ^ 2
+WeightedHilbert.sieve_constant {τ : ℝ} (ht : τ ∈ Set.Icc 0 1) :
+  IsLeast {A | 0 < A ∧ Sieve.Primal A τ} (answer / Real.pi)
+WeightedHilbert.periodic_constant : IsLeast {A | 0 < A ∧ Sieve.Periodic A} (answer / Real.pi)
+WeightedHilbert.periodic_hilbert {ι : Type} [Fintype ι] {x b : ι → ℝ} (hb : Sieve.Circular x b) (u : ι → ℂ) :
+  ‖∑ i, ∑ j, (starRingEnd ℂ) (u i) * u j / ↑(Real.sin (Real.pi * (x i - x j)))‖ + ∑ i, ‖u i‖ ^ 2 ≤
+    answer / Real.pi * ∑ i, ‖u i‖ ^ 2 / b i
+'WeightedHilbert.Paper.main' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.exact' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.isolation' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.digits' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.blocks' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.proportions' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.valley' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.fixed' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.penalty' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.stability' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.phases' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.local_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.local_limit' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.nonnegative_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.near_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.nearby_limit' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.branches' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Paper.maximum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.two_vector_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.example_7227' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Paper.finite_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.finite_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.Product.product_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.product_error_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.steps_of_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.examples_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.RateTravel.crossloss_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.finite_upper_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Rate.rate_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Paper.CN_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Paper.CN_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Paper.rate' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Pair.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.primal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.periodic_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.both_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.Fixed.primal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.Fixed.best_primal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.Fixed.best_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.Fixed.best_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.Fixed.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.Fixed.rate_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.Lift.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.Lift.project_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Sieve.Lift.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Paper.finite_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Paper.sieve_rate' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Insertion.two_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Insertion.normalized_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.works_10018_div_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.answer_hundred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.answer_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.parameter_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Crossing.parameter_mem_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.crossing_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.resultant_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.resultant_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.isolated_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.answer_unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.exact_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.lengths_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.nearby_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.concentration_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.valley_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.blocks_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.proportions_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Gap.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Profile.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Extension.branches_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.eventually_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Mixture.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Mixture.share_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Insertion.balanced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Mixture.share_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Mixture.fixed_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Mixture.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Mixture.quadratic_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.strict_nearby_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedHilbert.Regular.verified' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.Tab.Data.verified' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.main' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'WeightedHilbert.exact' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.sharp_iff' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.weighted_hilbert' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.sharp_insertion' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.dirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.large_sieve' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.sieve_constant' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.periodic_hilbert' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeightedHilbert.periodic_constant' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+The kernel proofs and the proofs using compiler evaluation have the declared dependencies.
+WeightedHilbert.Regular.verified._proof_1_3 uses Lean.ofReduceBool
+WeightedHilbert.Tab.Data.verified._proof_1_3 uses Lean.ofReduceBool
+Inspected 12661 declarations in 571 project modules.
+Left out 49 generated _unsafe_rec helpers. No project axioms.

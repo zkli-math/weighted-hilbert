@@ -1,0 +1,12 @@
+Python 3.14.8
+5adc93707cda937828af33492cc404552695ce9a638793f285af5e3e31b069e0 algebra.py
+e1a96fe063e02a09237598074994b425da400aa9ca66cfc5e409eb723ba65c8d crossing.py
+
+Running algebra.py
+42 all 43 roots isolated throughout the interval in X.
+43 all 44 roots isolated throughout the interval in X.
+The only common parameter interval is (0.964,0.965).
+Passed algebra.py in 82.4 seconds
+
+PASS algebra in 82.4 seconds.
+Partial run. Use verify.py without arguments for the whole calculation.

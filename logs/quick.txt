@@ -1,0 +1,38 @@
+Python 3.14.8
+e1a96fe063e02a09237598074994b425da400aa9ca66cfc5e409eb723ba65c8d crossing.py
+e3f78538c7fdb15f30bdc12f151f077673971622cf96a9ed2cab9a877b10a71b example.py
+6d1cb8f26f4d8eae3e57bedc03b046bc6a8db5aede385f19e6b7509ae4e49acd finite.py
+0145e0b2a96ce8def51099d74c5000b2a6b884e4fbb4abe0f6f3a7ecaa0e8ae3 pair.py
+2ef9260c3c282b8834cb56ae67d4c02ae9ff7d441af72f591ea641f2480b94b4 points.txt
+08fc34db0738756e0c57c27a006af7f8b28c86fe30c2c16072d27ff4ac82a569 warmup.py
+
+Running finite.py
+7227 points with integer coordinates and Gaussian integer coefficients
+Lower bound for H 117107088867325748
+Upper bound for W 37276343754654882
+H/W > 3.14159268 > pi
+Passed finite.py in 3.9 seconds
+
+Running example.py
+W = 6766  H = 255333391727/14549535  K = 125132991883/58198140  B = 11532/7
+3.15007 < (H + 2 sqrt(K B))/W < 3.15008.
+Passed example.py in 0.0 seconds
+
+Running pair.py
+Two-vector lower bound verified. C_* > 3.1581133491378037656915644462779165875058
+Passed pair.py in 0.0 seconds
+
+Running warmup.py
+128 steps and 79 endpoints. All comparisons passed.
+A < 4.311 and B < 5.707, giving the strict upper bound 3.19.
+Passed warmup.py in 0.2 seconds
+
+Running crossing.py
+42 signs at the anchor, lower decimal, upper decimal (1, -1, 1)
+43 signs at the anchor, lower decimal, upper decimal (1, -1, 1)
+Passed. L < mu < L+10^-40 and |a-c| < 10^-35.
+Checked the four illustrated lengths at three parameters.
+Passed crossing.py in 1.9 seconds
+
+PASS examples, crossing in 6.1 seconds.
+Partial run. Use verify.py without arguments for the whole calculation.

@@ -1,0 +1,15 @@
+level
+8513 constant, leading coefficient, root product 1243 2801 5993
+gcd is constant at 945
+gcd is constant at 630
+gcd is constant at 378
+gcd is constant at 270
+The polynomial is irreducible of degree 1890
+parameter
+8513 constant, leading coefficient, root product 2772 7735 7488
+gcd is constant at 945
+gcd is constant at 630
+gcd is constant at 378
+gcd is constant at 270
+The polynomial is irreducible of degree 1890
+All checks passed in 1271.4 seconds.

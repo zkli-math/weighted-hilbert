@@ -1,0 +1,5 @@
+Ten midpoint bounds and the two bounds for A passed.
+The bounds on the coefficients of J passed.
+Power coefficients with common denominator 5880000
+[56400, 22080, 471549, 5435507, 15817865, 20559007, 12836271, 3189593, 12427, 2437]
+The final polynomial and the comparison with 3.19 passed.

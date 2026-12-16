@@ -1,0 +1,3 @@
+42 strict row bounds checked for 43 cells
+43 strict row bounds checked for 44 cells
+All 87 intervals passed. The vectors match CellSeeds.lean.
