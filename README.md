@@ -1,6 +1,6 @@
 # The sharp constant in the Montgomery–Vaughan weighted Hilbert inequality
 
-**Zane Kun Li and José Madrid**  
+**[Zane Kun Li](https://zkli.net/) and [José Madrid](https://sites.google.com/site/joseramonmadridpadilla/home)**  
 Preliminary announcement · Computer-assisted proof
 
 [AI-generated preprint](hilbert.pdf) · [Python](anc/README.txt) · [Lean](lean/README.md) · [How the checks fit together](docs/verification.md)
