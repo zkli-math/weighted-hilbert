@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Keep LF line endings on every platform so SHA256SUMS matches
+* text=auto eol=lf
