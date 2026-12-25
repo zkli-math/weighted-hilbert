@@ -37,13 +37,12 @@ $$
 In [DegreeBlocks](../lean/WeightedHilbert/DegreeBlocks.lean) each $D,A,t$ has been multiplied by $43\cdot44\cdot42!$ to work over the integers. The level is the same. Use primes for the second system. Multiply the first equation by $v_l$ and the second by $u_j$ and subtract. The $43\cdot44$ numbers $w_{jl}=u_jv_l$ solve
 
 $$
- X(D_j-D'_l)w_{jl}
-  - i\left(\sum_k A_{jk}w_{kl}-\sum_m A'_{lm}w_{jm}\right)=0.
+ X(D_j-D'_l)w_{jl}-i\left(\sum_k A_{jk}w_{kl}-\sum_m A'_{lm}w_{jm}\right)=0.
 $$
 
 A nonzero solution forces the determinant $P(X)$ to vanish. This step works over the complex numbers and over any field with a square root of $-1$. See [DegreeTensor](../lean/WeightedHilbert/DegreeTensor.lean).
 
-The entry at the intersection of row and column $o=(\infty,\infty)$ is zero. The rest of that row and column is independent of $X$. Multiply both by $X$. This multiplies the determinant by $X^2$ and leaves every entry at most linear, proving $\deg P\le1890$. The coefficient of $X^{1890}$ is the determinant of the new matrix of linear coefficients. In the field below every $D_j-D'_l$ away from $o$ is nonzero. In its nullspace all coordinates with neither index infinite vanish. Those with one infinite index must equal $i w_o$. The last equation then reads $(42\cdot44-43\cdot43)42!\,w_o=0$. Thus this coefficient survives reduction. See [DegreeAffine](../lean/WeightedHilbert/DegreeAffine.lean) and [DegreeHead](../lean/WeightedHilbert/DegreeHead.lean).
+The entry at the intersection of row and column $o=(\infty,\infty)$ is zero. The rest of that row and column is independent of $X$. Multiply both by $X$. This multiplies the determinant by $X^2$ and leaves every entry at most linear, proving $\deg P\le1890$. The coefficient of $X^{1890}$ is the determinant of the new matrix of linear coefficients. In the field below every $D_j-D'_l$ away from $o$ is nonzero. In its nullspace all coordinates with neither index infinite vanish. Those with one infinite index must equal $i w_o$. The last equation then reads $(42\cdot44-43\cdot43)42!\thinspace w_o=0$. Thus this coefficient survives reduction. See [DegreeAffine](../lean/WeightedHilbert/DegreeAffine.lean) and [DegreeHead](../lean/WeightedHilbert/DegreeHead.lean).
 
 ### Supply a root of large degree
 
@@ -55,7 +54,7 @@ $$
 
 The $d$ powers $\omega^j$, $0\le j<d$, are distinct. For a root $y$ of $Y^d-c$ in the algebraic closure we have $y^p=\omega y$. In particular $y$ has degree $d$. The witness in [DegreeSeed](../lean/WeightedHilbert/DegreeSeed.lean) consists of polynomials of degree less than $d$ for a level $Z$, a parameter and both vectors. Both added coordinates are 1. The coefficient of $Y$ in $Z$ is 25390813. The numbers $Z(\omega^j y)$ are therefore distinct. Indeed equality for two exponents would give a polynomial of degree less than $d$ vanishing at $y$, and comparing its linear coefficient gives equality of the exponents. Thus $Z(y)$ also has degree $d$. See [DegreePrime](../lean/WeightedHilbert/DegreePrime.lean) and [DegreeOrbit](../lean/WeightedHilbert/DegreeOrbit.lean).
 
-Lean verifies directly that both systems hold at this level over the finite field extension. The parameter used in this test need have no specified relation to the real one. The integer polynomial $\operatorname{Re}P+s\operatorname{Im}P$ vanishes at the real value $\mu$, since both parts vanish there. Modulo $p$ it specializes to the determinant just checked, with $i$ represented by $s$. Its degree is at most $d$, and its nonzero reduction has a root of degree at least $d$. Gauss's lemma now shows that $\mu$ has degree exactly $d$. See [DegreeReduction](../lean/WeightedHilbert/DegreeReduction.lean) and [DegreeLift](../lean/WeightedHilbert/DegreeLift.lean).
+Lean verifies directly that both systems hold at this level over the finite field extension. The parameter used in this test need have no specified relation to the real one. The integer polynomial $\mathop{\mathrm{Re}}P+s\mathop{\mathrm{Im}}P$ vanishes at the real value $\mu$, since both parts vanish there. Modulo $p$ it specializes to the determinant just checked, with $i$ represented by $s$. Its degree is at most $d$, and its nonzero reduction has a root of degree at least $d$. Gauss's lemma now shows that $\mu$ has degree exactly $d$. See [DegreeReduction](../lean/WeightedHilbert/DegreeReduction.lean) and [DegreeLift](../lean/WeightedHilbert/DegreeLift.lean).
 
 ### Eliminate the level instead
 

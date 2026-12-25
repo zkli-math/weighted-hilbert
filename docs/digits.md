@@ -19,19 +19,19 @@ The script takes an integer number of places, at least eight. The restriction ke
 Write $\mu=\inf_{s>0}\max(f_{42}(s),f_{43}(s))$ as in the preprint. The search proposes integers $T,L,U,Q$ with $Q>0$. Set $t=T/Q$, $l=L/Q$ and $u=U/Q$. The checker verifies
 
 $$
-0.964<t<0.965,\quad 3.1581133<l<u,
+0.964\lt t\lt0.965,\quad 3.1581133\lt l\lt u,
 $$
 
 $$
- f_{42}(0.964),\,f_{43}(0.965)<3.1581133,\qquad
- l<f_n(t)<u\quad(n=42,43).
+ f_{42}(0.964),\thinspace f_{43}(0.965)\lt3.1581133,\qquad
+ l\lt f_n(t)\lt u\quad(n=42,43).
 $$
 
 Then $\mu<u$ by testing the parameter $t$. To the right of $t$ the curve $f_{42}$ stays above $l$, since its secant slope from $0.964$ to $t$ is positive and the curve is convex. To the left of $t$ use $f_{43}$ and its negative secant slope from $t$ to $0.965$. Thus $\mu>l$. In fact the lower bound is the smaller of the two values at $t$, which is strictly above $l$.
 
 ## The integer sign test
 
-The preprint uses exact divisions for the bordered form. Here we work directly with the form left after completing the last square. This keeps the number of bits per entry small even for high precision. Put $D=\operatorname{lcm}(1,\dots,43)$. At parameter $T/Q$ and level $X/Q$ form the Hermitian array
+The preprint uses exact divisions for the bordered form. Here we work directly with the form left after completing the last square. This keeps the number of bits per entry small even for high precision. Put $D=\mathop{\mathrm{lcm}}(1,\dots,43)$. At parameter $T/Q$ and level $X/Q$ form the Hermitian array
 
 $$
  (n+1)TQD\left(\frac XQ I-A_n-\frac TQ K_n

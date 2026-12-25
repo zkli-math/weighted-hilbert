@@ -17,7 +17,7 @@ $$
 satisfies
 
 $$
- 3.15811334913780376569<C_{\ast}<3.15811334913780376570.
+ 3.15811334913780376569\lt C_{\ast}\lt 3.15811334913780376570.
 $$
 
 Both orders of every pair occur. The minimum defining $b_j$ includes points with zero coefficient. No nonzero finite example attains equality.
@@ -48,7 +48,7 @@ $$
 The same $t$ must work at every scale. The answer is
 
 $$
- C_{\ast}=\min_{t>0}\max\{f_{42}(t),f_{43}(t)\}.
+ C_{\ast}=\min_{t>0}\max\lbrace f_{42}(t),f_{43}(t)\rbrace.
 $$
 
 ![The two curves cross with opposite slopes.](figures/crossing.svg)
@@ -70,7 +70,7 @@ $$
 The proportions concern the weight $\sum_j |u_j|^2/b_j$. They do not count the points. For a prescribed share $p$ in a neighborhood of $\omega$, the exact supremum becomes
 
 $$
- \min_{t>0}\bigl\{p f_{42}(t)+(1-p)f_{43}(t)\bigr\}.
+ \min_{t>0}\bigl\lbrace p f_{42}(t)+(1-p)f_{43}(t)\bigr\rbrace.
 $$
 
 Near $\omega$ the loss is quadratic in $p-\omega$. There is also information inside each block. Up to translation and scaling, almost all the weighted mass lies in blocks with gaps close to 1 and with the weight profile given by a maximizing vector in the formula for $f_n(a)$. The [guide to near equality](docs/stability.md) explains the meaning of “almost all” and how to check the numerical coefficients.

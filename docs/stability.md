@@ -81,7 +81,7 @@ $$
 Differentiating the system, solve $Qv'=y$ with $y_i=(h_i-s)v_i$. Differentiating the quotient gives
 
 $$
- f_n''(t)=\frac{2\operatorname{Re}\sum_i\overline{y_i}v'_i}{\sum_i |v_i|^2}.
+ f_n''(t)=\frac{2\mathop{\mathrm{Re}}\sum_i\overline{y_i}v'_i}{\sum_i |v_i|^2}.
 $$
 
 Using the boxes from the crossing calculation at both lengths gives

@@ -9,7 +9,7 @@ All results here concern the signed form $H=i\sum_{j\ne k}\overline{u_j}u_k/(x_j
 The vector $v$ in Section 8 of the preprint maximizes a problem with a constant background. It predicts the **weights** in a typical marked block of an extremizing sequence. For the coefficients themselves a point in position $j$ of a block of length $n$ requires the phase factor
 
 $$
- \exp\!\left(-ia\log\frac{j}{n+1-j}\right).
+ \exp\negthinspace\left(-ia\log\frac{j}{n+1-j}\right).
 $$
 
 The extra angle is the effect of other blocks. Its difference at two positions is, up to a factor, the integral of the difference of two simple poles over the complement of $[0,n+1]$. One can recognize this integral without first guessing a model for any of the other blocks.

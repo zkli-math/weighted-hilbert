@@ -22,7 +22,7 @@ python3 -BES anc/algebra.py
 python3 -BES secondary/degree.py
 ```
 
-The first uses the main article’s integer sign routine. The `-S` flag keeps site packages out of both calculations. The second implements the modular test independently. It reduces the two arrays by paired row and column operations, expands leading determinants along their last columns, computes resultants by the Euclidean algorithm, uses Lagrange interpolation and performs the four gcds and the final polynomial modular power for each of the two variables. A polynomial is a list in ascending order. For fast multiplication, coefficients are stored as base-$2^{64}$ digits of one integer, with the bound against carries checked explicitly. The [degree guide](../docs/degree.md) explains a third route used by Lean.
+The first uses the main article’s integer sign routine. The `-S` flag keeps site packages out of both calculations. The second implements the modular test independently. It reduces the two arrays by paired row and column operations, expands leading determinants along their last columns, computes resultants by the Euclidean algorithm, uses Lagrange interpolation and performs the four gcds and the final polynomial modular power for each of the two variables. A polynomial is a list in ascending order. For fast multiplication, coefficients are stored as base $2^{64}$ digits of one integer, with the bound against carries checked explicitly. The [degree guide](../docs/degree.md) explains a third route used by Lean.
 
 ## Reading the code
 
@@ -58,7 +58,7 @@ Start from $\exp(-1/N)\le N/(N+1)$ and square successively, rounding up in units
 [ordinary.py](ordinary.py) substitutes $y=(l+rX)/(1+X)$ in the difference of the two sides of each test, clears positive denominators and recovers the coefficients of a polynomial of degree at most six. If $p$ is such a polynomial, then
 
 $$
-720\,p(X)=\sum_{j=0}^{6}p(j)(-1)^{6-j}\binom{6}{j}
+720\thinspace p(X)=\sum_{j=0}^{6}p(j)(-1)^{6-j}\binom{6}{j}
                     \prod_{0\le i\le 6,\ i\ne j}(X-i).
 $$
 
@@ -66,10 +66,10 @@ This follows by evaluating both polynomials at $0,\ldots,6$. The program checks 
 
 ### The regular strings
 
-Use the variable level of Appendix C at lengths 42 and 43. At each other regular length the level is fixed at $3.1581133$. [masses.py](masses.py) truncates the box centers to 24 decimal places and solves the linear system by exact elimination. For this approximate system $Q_0v^0=\mathbf 1$, it tests $Q_0-10^{-6}I>0$, substitutes the solution into the original equations and checks $\|v^0\|_2<20$. Throughout the box the diagonal entries change by less than $10^{-22}$. Hence
+Use the variable level of Appendix C at lengths 42 and 43. At each other regular length the level is fixed at $3.1581133$. [masses.py](masses.py) truncates the box centers to 24 decimal places and solves the linear system by exact elimination. For this approximate system $Q_0v^0=\mathbf 1$, it tests $Q_0-10^{-6}I>0$, substitutes the solution into the original equations and checks $\Vert v^0\Vert_2<20$. Throughout the box the diagonal entries change by less than $10^{-22}$. Hence
 
 $$
- \|v-v^0\|_2\le \frac{20\cdot10^{-22}}{10^{-6}-10^{-22}}<10^{-14},
+ \Vert v-v^0\Vert_2\le \frac{20\cdot10^{-22}}{10^{-6}-10^{-22}}<10^{-14},
  \qquad \big||v_i|^2-|v_i^0|^2\big|<41\cdot10^{-14}.
 $$
 
@@ -78,7 +78,7 @@ At the two active lengths the equality for the sum of the entries is the exact a
 [moments.py](moments.py) uses the same 608 intervals as Appendix C. On each interval $[z-h,z+h]$ remove the singular term $-2\log v$ below 1 and integrate that term exactly. For the remaining smooth function $k$, Taylor's formula and the nonnegative weights give
 
 $$
- \int_{z-h}^{z+h}\frac{1\pm(v-z)/h}{2}\,k(v)\,dv
+ \int_{z-h}^{z+h}\frac{1\pm(v-z)/h}{2}\thinspace k(v)\thinspace dv
  \in h k(z)\pm\frac{h^2}{3}k'(z)+\frac{h^3}{6}k''([z-h,z+h]).
 $$
 
@@ -90,45 +90,45 @@ The proof of Appendix C.2 in the preprint uses a logarithmic derivative. This se
 
 For $i^*=n+1-i$ put
 
-$
- B_i=\int_0^\infty(K_i+K_{i^*})(v)\,dv,\qquad
- C_i=2\int_0^\infty v(K_{i^*}-K_i)(v)\,dv .
-$
+$$
+ B_i=\int_0^\infty(K_i+K_{i^\ast})(v)\thinspace dv,\qquad
+ C_i=2\int_0^\infty v(K_{i^\ast}-K_i)(v)\thinspace dv .
+$$
 
 The difference must be taken before integration. In fact, with $M=\sum m_i$,
 
-$
+$$
  \frac{m_i}{v^2}-\frac{m_iM}{v^4}
  \le\frac{m_i}{v^2+M}\le K_i(v)\le\frac{m_i}{v^2}.
-$
+$$
 
 Use $x/(1+x)\le\log(1+x)\le x$ in Section 8.2. Every later point is at distance at least $v$. Consequently, beyond $V=2^{18}$ the error in replacing the two tails of $B_i$ by $2m_i/V$ is at most $2m_iM/(3V^3)$. The error in ignoring the tail of $C_i$ is at most $2m_iM/V^2$ since $m_{i^*}=m_i$. The exact sum satisfies $\sum_i B_i=2\pi E\le(n+1)D$ by the telescoping identity of Section 8.2.
 
 We use the following estimate for the two kernels in $J_i$.
 
-$
+$$
  J_i(y)\le B_i+C_i y+\frac{20}{3}m_iM y^3.
-$
+$$
 
 Indeed, after subtracting the first two terms on the right the multipliers of $K_i,K_{i^*}$ are, with $u=yv$,
 
-$
+$$
  r_+(u)=(1+u)^{-2}-1+2u,\qquad
  r_-(u)=f(u)-1-2u ,
-$
+$$
 
 where $f(u)=(1-u)^{-2}$ for $u<1/2$ and $0$ otherwise. The first elementary integral in Appendix C.2 says that the integral of $(r_++r_-)/u^2$ on the positive half-line vanishes. We may thus subtract $m_i/v^2$ from **both** functions without changing the answer. Now $r_+$ is nonnegative, as is $r_-$ below $1/2$. By the pointwise bound on $K_i$ the only possible positive contribution is bounded above by
 
-$
-  m_iM\int_{1/(2y)}^\infty(1+2yv)v^{-4}\,dv=\frac{20}{3} m_iM y^3.
-$
+$$
+  m_iM\int_{1/(2y)}^\infty(1+2yv)v^{-4}\thinspace dv=\frac{20}{3} m_iM y^3.
+$$
 
 For $0<y\le 1/200$ the test is $(1-y)\mathcal B_1(y)\le D$. The recursion in Section 8.2 gives
 
-$
+$$
  \mathcal B_1(y)=\frac{D}{1+ny}
      +\sum_{i=1}^n\frac{y}{(1+(i-1)y)^2}J_i\left(\frac{y}{1+(i-1)y}\right).
-$
+$$
 
 After inserting the estimate for $J_i$, multiply the test by $(1+ny)/y$ and move the terminal term to the right. Write $a_0=(n-1)/2$, $L_0=1+a_0$, $v_i=i-1-a_0$ and $t=y/(1+a_0y)$. It suffices to bound the following expression by $(n+1)D$.
 
