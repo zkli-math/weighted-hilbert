@@ -56,7 +56,7 @@ $$
 To see why this works, take any integer $k$ and write $d_i=2k-2s_i-1$. Since $|d_i|\ge 1$, the sum of the absolute values in row $i$ of the difference
 
 $$
- C+2kT+yS-\operatorname{diag}(d_i T_{ii})
+ C+2kT+yS-\mathop{\mathrm{diag}}(d_i T_{ii})
 $$
 
 is strictly smaller than $|d_i T_{ii}|$. The same applies if we multiply the difference by any factor between zero and one. Every array on the straight segment from the indicated diagonal array to $C+2kT+yS$ is therefore invertible. Indeed, applied to a nonzero vector, the error is too small to cancel the diagonal term in a coordinate of largest modulus.

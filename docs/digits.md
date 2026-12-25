@@ -31,7 +31,7 @@ Then $\mu<u$ by testing the parameter $t$. To the right of $t$ the curve $f_{42}
 
 ## The integer sign test
 
-The preprint uses exact divisions for the bordered form. Here we work directly with the form left after completing the last square. This keeps the number of bits per entry small even for high precision. Put $D=\operatorname{lcm}(1,\dots,43)$. At parameter $T/Q$ and level $X/Q$ form the Hermitian array
+The preprint uses exact divisions for the bordered form. Here we work directly with the form left after completing the last square. This keeps the number of bits per entry small even for high precision. Put $D=\mathop{\mathrm{lcm}}(1,\dots,43)$. At parameter $T/Q$ and level $X/Q$ form the Hermitian array
 
 $$
  (n+1)TQD\left(\frac XQ I-A_n-\frac TQ K_n
