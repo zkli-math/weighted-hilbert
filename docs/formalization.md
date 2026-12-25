@@ -6,7 +6,7 @@ The [companion guide](phases.md) covers the phase estimate and truncations. The 
 
 ## Start with the quantifiers
 
-In [Announcement](../lean/WeightedHilbert/Announcement.lean), `Paper.admissibleConstants` uses every strictly increasing map $x:\operatorname{Fin} n\to\mathbb R$, $n\ge2$, and every function $u:\operatorname{Fin} n\to\mathbb C$. The point numbered $j$ in the paper has index $j-1$ here. The sum is over both orders of each distinct pair. The factor $i$ in $H_X$ goes away upon taking the norm. The weight of a point is computed by deleting its own index from the full set of indices and taking the minimum of the remaining distances. This includes distances to points with zero coefficient.
+In [Announcement](../lean/WeightedHilbert/Announcement.lean), `Paper.admissibleConstants` uses every strictly increasing map $x:\mathop{\mathrm{Fin}} n\to\mathbb R$, $n\ge2$, and every function $u:\mathop{\mathrm{Fin}} n\to\mathbb C$. The point numbered $j$ in the paper has index $j-1$ here. The sum is over both orders of each distinct pair. The factor $i$ in $H_X$ goes away upon taking the norm. The weight of a point is computed by deleting its own index from the full set of indices and taking the minimum of the remaining distances. This includes distances to points with zero coefficient.
 
 The code uses two equivalent ways to state the inequality.
 
@@ -63,10 +63,10 @@ One can read most of the upper bound backwards from `upper_bound_of_certificates
 [Core](../lean/WeightedHilbert/Core.lean) then gives `exact_of_checks`. In mathematical notation, for all proposed meshes $m$, files $F$ and real numbers $c$,
 
 $$
- \operatorname{Regular.verify}(m)=\mathrm{true},\quad
- \operatorname{Tab.Data.verify}(F)=\mathrm{true}
+ \mathop{\text{Regular.verify}}(m)=\mathrm{true},\quad
+ \mathop{\text{Tab.Data.verify}}(F)=\mathrm{true}
  \quad\Longrightarrow\quad
- \bigl(\operatorname{Inequality}(c)\iff \mu\le c\bigr).
+ \bigl(\mathop{\mathrm{Inequality}}(c)\iff \mu\le c\bigr).
 $$
 
 The two concrete evaluations are the one-line theorems in [Regular](../lean/Verified/Regular.lean) and [Ordinary](../lean/Verified/Ordinary.lean). This is the only point where `native_decide` is used. See [the trust statement](../lean/README.md#what-is-trusted). The conversion of these results to the statements of the article is in [Theorems](../lean/WeightedHilbert/Theorems.lean) and [Announcement](../lean/WeightedHilbert/Announcement.lean).
