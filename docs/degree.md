@@ -37,13 +37,12 @@ $$
 In [DegreeBlocks](../lean/WeightedHilbert/DegreeBlocks.lean) each $D,A,t$ has been multiplied by $43\cdot44\cdot42!$ to work over the integers. The level is the same. Use primes for the second system. Multiply the first equation by $v_l$ and the second by $u_j$ and subtract. The $43\cdot44$ numbers $w_{jl}=u_jv_l$ solve
 
 $$
- X(D_j-D'_l)w_{jl}
-  - i\left(\sum_k A_{jk}w_{kl}-\sum_m A'_{lm}w_{jm}\right)=0.
+ X(D_j-D'_l)w_{jl}-i\left(\sum_k A_{jk}w_{kl}-\sum_m A'_{lm}w_{jm}\right)=0.
 $$
 
 A nonzero solution forces the determinant $P(X)$ to vanish. This step works over the complex numbers and over any field with a square root of $-1$. See [DegreeTensor](../lean/WeightedHilbert/DegreeTensor.lean).
 
-The entry at the intersection of row and column $o=(\infty,\infty)$ is zero. The rest of that row and column is independent of $X$. Multiply both by $X$. This multiplies the determinant by $X^2$ and leaves every entry at most linear, proving $\deg P\le1890$. The coefficient of $X^{1890}$ is the determinant of the new matrix of linear coefficients. In the field below every $D_j-D'_l$ away from $o$ is nonzero. In its nullspace all coordinates with neither index infinite vanish. Those with one infinite index must equal $i w_o$. The last equation then reads $(42\cdot44-43\cdot43)42!\,w_o=0$. Thus this coefficient survives reduction. See [DegreeAffine](../lean/WeightedHilbert/DegreeAffine.lean) and [DegreeHead](../lean/WeightedHilbert/DegreeHead.lean).
+The entry at the intersection of row and column $o=(\infty,\infty)$ is zero. The rest of that row and column is independent of $X$. Multiply both by $X$. This multiplies the determinant by $X^2$ and leaves every entry at most linear, proving $\deg P\le1890$. The coefficient of $X^{1890}$ is the determinant of the new matrix of linear coefficients. In the field below every $D_j-D'_l$ away from $o$ is nonzero. In its nullspace all coordinates with neither index infinite vanish. Those with one infinite index must equal $i w_o$. The last equation then reads $(42\cdot44-43\cdot43)42!\thinspace w_o=0$. Thus this coefficient survives reduction. See [DegreeAffine](../lean/WeightedHilbert/DegreeAffine.lean) and [DegreeHead](../lean/WeightedHilbert/DegreeHead.lean).
 
 ### Supply a root of large degree
 

@@ -27,16 +27,16 @@ The formal proof uses the vectors and checks all inequalities by kernel reductio
 Let $B_n(t,X)$ denote the bordered matrix from Section 4.1. Write $M$ for the least common multiple of the integers from $1$ to $43$. Scale the two variables by setting
 
 $$
- k=1000t,\qquad y=20\,000\,000X-63\,162\,267.
+ k=1000t,\qquad y=20\thinspace000\thinspace000X-63\thinspace162\thinspace267.
 $$
 
 Then $|y|\le 1$, and $k$ is an integer at every endpoint. Consider the array
 
 $$
- 20\,000\,000 M B_n(t,X)=A+2kD+yE .
+ 20\thinspace000\thinspace000 M B_n(t,X)=A+2kD+yE .
 $$
 
-Its entries at $k=y=0$ are Gaussian integers. The two arrays $D,E$ are diagonal with integer entries. In particular $D$ has entries $-10\,000Mh_j$ for the first $n$ positions and $10\,000M(n+1)$ for the last one. The array $E$ has entries $M,\ldots,M,0$. This is [the scaling identity](../lean/WeightedHilbert/CellForm.lean).
+Its entries at $k=y=0$ are Gaussian integers. The two arrays $D,E$ are diagonal with integer entries. In particular $D$ has entries $-10\thinspace000Mh_j$ for the first $n$ positions and $10\thinspace000M(n+1)$ for the last one. The array $E$ has entries $M,\ldots,M,0$. This is [the scaling identity](../lean/WeightedHilbert/CellForm.lean).
 
 Place our proposed vectors in the columns of $U$. For the arrays
 
@@ -44,7 +44,7 @@ $$
  C=U^*AU,\qquad T=U^*DU,\qquad S=U^*EU,
 $$
 
-the check first verifies that all imaginary parts are zero. Thus it remains to consider the real determinant of $C+2kT+yS$. This differs from the original determinant by the factor $(20\,000\,000 M)^{n+1}|\det U|^2$. There is no need to test invertibility separately. A nonzero transformed determinant will force $\det U\ne 0$.
+the check first verifies that all imaginary parts are zero. Thus it remains to consider the real determinant of $C+2kT+yS$. This differs from the original determinant by the factor $(20\thinspace000\thinspace000 M)^{n+1}|\det U|^2$. There is no need to test invertibility separately. A nonzero transformed determinant will force $\det U\ne 0$.
 
 Number the prescribed intervals by $i$. In the $k$ variable these are $(s_i,s_i+1)$. For each row $i$ we check
 
@@ -61,7 +61,7 @@ $$
 
 is strictly smaller than $|d_i T_{ii}|$. The same applies if we multiply the difference by any factor between zero and one. Every array on the straight segment from the indicated diagonal array to $C+2kT+yS$ is therefore invertible. Indeed, applied to a nonzero vector, the error is too small to cancel the diagonal term in a coordinate of largest modulus.
 
-By continuity, the transformed determinant has the sign of $\prod_i d_i T_{ii}$. Between $k=s_i$ and $k=s_i+1$, just the $i$th factor changes sign. The intermediate value theorem gives the desired zero. For the rest of the argument, including the exclusion of nonreal common parameters, see Appendix A.
+By continuity, the transformed determinant has the sign of $\prod_i d_i T_{ii}$. Between $k=s_i$ and $k=s_i+1$, just the $i$-th factor changes sign. The intermediate value theorem gives the desired zero. For the rest of the argument, including the exclusion of nonreal common parameters, see Appendix A.
 
 The [row inequalities](../lean/WeightedHilbert/CellData.lean) are evaluated in [length 42](../lean/WeightedHilbert/CellCheck42.lean) and [length 43](../lean/WeightedHilbert/CellCheck43.lean). The proof uses [the determinant sign along a segment](../lean/WeightedHilbert/CellSign.lean), [the bound at arbitrary endpoints](../lean/WeightedHilbert/CellBounds.lean) and [the change of the product sign](../lean/WeightedHilbert/CellCross.lean). The [coordinate change](../lean/WeightedHilbert/CellAction.lean) and [determinant comparison](../lean/WeightedHilbert/CellIdentity.lean) identify these signs with the ones used for root counting.
 
